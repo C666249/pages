@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "renderer": "v2.4",
+  "lessons": [
+    {
+      "id": "cet6-2025-12-01-translation",
+      "type": "翻译",
+      "revision": 1,
+      "path": "cet6-2025-12-01-translation/r1.js"
+    },
+    {
+      "id": "cet6-2025-12-01-writing",
+      "type": "写作",
+      "revision": 1,
+      "path": "cet6-2025-12-01-writing/r1.js"
+    },
+    {
+      "id": "cet6-2025-12-02-translation",
+      "type": "翻译",
+      "revision": 1,
+      "path": "cet6-2025-12-02-translation/r1.js"
+    },
+    {
+      "id": "cet6-2025-06-02-reading",
+      "type": "阅读",
+      "revision": 1,
+      "path": "cet6-2025-06-02-reading/r1.js"
+    }
+  ]
+}

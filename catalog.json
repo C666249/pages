@@ -1,0 +1,442 @@
+[
+  {
+    "path": "bie-gua-dian-hua",
+    "name": "别挂电话",
+    "category": "剧本工作台",
+    "entry": "bie-gua-dian-hua/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "bie-gua-dian-hua/",
+        "title": "别挂电话 · V5 视频制作工作台",
+        "source": "bie-gua-dian-hua/index.html"
+      }
+    ]
+  },
+  {
+    "path": "cet6-review",
+    "name": "Six 六级复盘",
+    "category": "学习工具",
+    "entry": "cet6-review/v2.4/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "cet6-review/",
+        "title": "Six · 历史版本",
+        "source": "cet6-review/index.html"
+      },
+      {
+        "path": "cet6-review/library/",
+        "title": "Six / 六级复盘 · 学习库",
+        "source": "cet6-review/library/index.html"
+      },
+      {
+        "path": "cet6-review/v1.0/",
+        "title": "Six / 六级复盘",
+        "source": "cet6-review/v1.0/index.html"
+      },
+      {
+        "path": "cet6-review/v1.1/",
+        "title": "Six / 六级复盘",
+        "source": "cet6-review/v1.1/index.html"
+      },
+      {
+        "path": "cet6-review/v1.2/",
+        "title": "Six / 六级复盘",
+        "source": "cet6-review/v1.2/index.html"
+      },
+      {
+        "path": "cet6-review/v1.3/",
+        "title": "Six / 六级复盘 · V1.3",
+        "source": "cet6-review/v1.3/index.html"
+      },
+      {
+        "path": "cet6-review/v1.4/",
+        "title": "Six / 六级复盘 · V1.4",
+        "source": "cet6-review/v1.4/index.html"
+      },
+      {
+        "path": "cet6-review/v1.5/",
+        "title": "Six / 六级复盘 · V1.5",
+        "source": "cet6-review/v1.5/index.html"
+      },
+      {
+        "path": "cet6-review/v1.6/",
+        "title": "Six / 六级复盘 · V1.6",
+        "source": "cet6-review/v1.6/index.html"
+      },
+      {
+        "path": "cet6-review/v1.7/",
+        "title": "Six / 六级复盘 · V1.7",
+        "source": "cet6-review/v1.7/index.html"
+      },
+      {
+        "path": "cet6-review/v1.8/",
+        "title": "Six / 六级复盘 · V1.8",
+        "source": "cet6-review/v1.8/index.html"
+      },
+      {
+        "path": "cet6-review/v1.9/",
+        "title": "Six / 六级复盘 · V1.9",
+        "source": "cet6-review/v1.9/index.html"
+      },
+      {
+        "path": "cet6-review/v2.0/",
+        "title": "Six / 六级复盘 · V2.0",
+        "source": "cet6-review/v2.0/index.html"
+      },
+      {
+        "path": "cet6-review/v2.1/",
+        "title": "Six / 六级复盘 · V2.1",
+        "source": "cet6-review/v2.1/index.html"
+      },
+      {
+        "path": "cet6-review/v2.2/",
+        "title": "Six / 六级复盘 · V2.2",
+        "source": "cet6-review/v2.2/index.html"
+      },
+      {
+        "path": "cet6-review/v2.3/",
+        "title": "Six / 六级复盘 · V2.3",
+        "source": "cet6-review/v2.3/index.html"
+      },
+      {
+        "path": "cet6-review/v2.4/",
+        "title": "Six / 六级复盘 · V2.4",
+        "source": "cet6-review/v2.4/index.html"
+      }
+    ]
+  },
+  {
+    "path": "criminal-procedure",
+    "name": "诉研 · 刑事诉讼法",
+    "category": "学习工具",
+    "entry": "criminal-procedure/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "criminal-procedure/",
+        "title": "诉研 · 刑事诉讼法学习空间",
+        "source": "criminal-procedure/index.html"
+      }
+    ]
+  },
+  {
+    "path": "discipline-article-quiz",
+    "name": "条款序号速记",
+    "category": "学习工具",
+    "entry": "discipline-article-quiz/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "discipline-article-quiz/",
+        "title": "条款序号速记 · 督察备考",
+        "source": "discipline-article-quiz/index.html"
+      }
+    ]
+  },
+  {
+    "path": "discipline-exam",
+    "name": "督察备考",
+    "category": "学习工具",
+    "entry": "discipline-exam/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "discipline-exam/",
+        "title": "督察备考 · 校纪校规刷题",
+        "source": "discipline-exam/index.html"
+      }
+    ]
+  },
+  {
+    "path": "dreamscape",
+    "name": "Dreamscape AR",
+    "category": "交互作品",
+    "entry": "dreamscape/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "dreamscape/",
+        "title": "Dreamscape · Fire AR V1.1",
+        "source": "dreamscape/index.html"
+      },
+      {
+        "path": "dreamscape/real-time/",
+        "title": "Dreamscape — Real-time Interactive AR",
+        "source": "dreamscape/real-time/index.html"
+      },
+      {
+        "path": "dreamscape/starfield/",
+        "title": "Dreamscape · 掌心星河",
+        "source": "dreamscape/starfield/index.html"
+      }
+    ]
+  },
+  {
+    "path": "fmv",
+    "name": "FMV 网页动效展示",
+    "category": "动效展示",
+    "entry": "fmv/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "fmv/",
+        "title": "FMV / Motion Atlas — 交互动效展厅",
+        "source": "fmv/index.html"
+      },
+      {
+        "path": "fmv/ink-growth/",
+        "title": "FMV · 笔画生长实验室",
+        "source": "fmv/ink-growth/index.html"
+      },
+      {
+        "path": "fmv/lite.html",
+        "title": "FMV Lite · 动效备用目录",
+        "source": "fmv/lite.html"
+      }
+    ]
+  },
+  {
+    "path": "glassmatch",
+    "name": "GlassMatch 六级阅读",
+    "category": "学习工具",
+    "entry": "glassmatch/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "glassmatch/",
+        "title": "GlassMatch V4.2 · 六级阅读",
+        "source": "glassmatch/index.html"
+      }
+    ]
+  },
+  {
+    "path": "glassmatch-v42",
+    "name": "GlassMatch V4.2",
+    "category": "历史版本",
+    "entry": "glassmatch-v42/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "glassmatch-v42/",
+        "title": "GlassMatch V4.2 · 六级阅读",
+        "source": "glassmatch-v42/index.html"
+      }
+    ]
+  },
+  {
+    "path": "management",
+    "name": "管理学独立思维导图",
+    "category": "历史版本",
+    "entry": "management/chapter-03/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "management/chapter-03/",
+        "title": "第三章 · 决策与决策过程",
+        "source": "management/chapter-03/index.html"
+      },
+      {
+        "path": "management/chapter-03/v10/",
+        "title": "决策与决策过程 · 横屏思维导图 V10",
+        "source": "management/chapter-03/v10/index.html"
+      },
+      {
+        "path": "management/chapter-03/v11/",
+        "title": "决策与决策过程 · 横屏思维导图 V11",
+        "source": "management/chapter-03/v11/index.html"
+      },
+      {
+        "path": "management/chapter-03/v12/",
+        "title": "决策与决策过程 · 横屏思维导图 V12",
+        "source": "management/chapter-03/v12/index.html"
+      },
+      {
+        "path": "management/chapter-03/v2/",
+        "title": "决策与决策过程 · 知识地图 V2",
+        "source": "management/chapter-03/v2/index.html"
+      },
+      {
+        "path": "management/chapter-03/v3/",
+        "title": "决策与决策过程 · 横屏思维导图 V3",
+        "source": "management/chapter-03/v3/index.html"
+      },
+      {
+        "path": "management/chapter-03/v4/",
+        "title": "决策与决策过程 · 横屏思维导图 V4",
+        "source": "management/chapter-03/v4/index.html"
+      },
+      {
+        "path": "management/chapter-03/v5/",
+        "title": "决策与决策过程 · 横屏思维导图 V5",
+        "source": "management/chapter-03/v5/index.html"
+      },
+      {
+        "path": "management/chapter-03/v6/",
+        "title": "决策与决策过程 · 横屏思维导图 V6",
+        "source": "management/chapter-03/v6/index.html"
+      },
+      {
+        "path": "management/chapter-03/v7/",
+        "title": "决策与决策过程 · 横屏思维导图 V7",
+        "source": "management/chapter-03/v7/index.html"
+      },
+      {
+        "path": "management/chapter-03/v8/",
+        "title": "决策与决策过程 · 文字式思维导图 V8",
+        "source": "management/chapter-03/v8/index.html"
+      },
+      {
+        "path": "management/chapter-03/v9/",
+        "title": "决策与决策过程 · 横屏思维导图 V9",
+        "source": "management/chapter-03/v9/index.html"
+      }
+    ]
+  },
+  {
+    "path": "mao-speech",
+    "name": "读书班小组研讨",
+    "category": "课程汇报",
+    "entry": "mao-speech/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "mao-speech/",
+        "title": "从人民当家作主到执政为民 · 小组研讨",
+        "source": "mao-speech/index.html"
+      }
+    ]
+  },
+  {
+    "path": "na-sheng-ma",
+    "name": "那声妈",
+    "category": "剧本工作台",
+    "entry": "na-sheng-ma/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "na-sheng-ma/",
+        "title": "那声妈 V5.3 连续性工作台",
+        "source": "na-sheng-ma/index.html"
+      }
+    ]
+  },
+  {
+    "path": "npa-discipline",
+    "name": "纪律研习室",
+    "category": "学习工具",
+    "entry": "npa-discipline/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "npa-discipline/",
+        "title": "纪律研习室 · 督察考试刷题",
+        "source": "npa-discipline/index.html"
+      }
+    ]
+  },
+  {
+    "path": "political-theory-2026",
+    "name": "知序 · 政治理论",
+    "category": "学习工具",
+    "entry": "political-theory-2026/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "political-theory-2026/",
+        "title": "知序 · 政治理论复习",
+        "source": "political-theory-2026/index.html"
+      }
+    ]
+  },
+  {
+    "path": "rewarder",
+    "name": "拾光奖励",
+    "category": "交互作品",
+    "entry": "rewarder/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "rewarder/",
+        "title": "拾光奖励 · 每一点努力都值得",
+        "source": "rewarder/index.html"
+      }
+    ]
+  },
+  {
+    "path": "semester-review",
+    "name": "知序 · 学习工坊",
+    "category": "学习工具",
+    "entry": "semester-review/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "semester-review/assets/download.html",
+        "title": "准备原始 PDF · 知序",
+        "source": "semester-review/assets/download.html"
+      },
+      {
+        "path": "semester-review/",
+        "title": "知序 · 学习工坊",
+        "source": "semester-review/index.html"
+      }
+    ]
+  },
+  {
+    "path": "stream-test.html",
+    "name": "流式渲染测试",
+    "category": "实验展示",
+    "entry": "stream-test.html",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "stream-test.html",
+        "title": "Stream Test",
+        "source": "stream-test.html"
+      }
+    ]
+  },
+  {
+    "path": "study-atelier",
+    "name": "研习录 · 期末知识馆",
+    "category": "学习工具",
+    "entry": "study-atelier/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "study-atelier/",
+        "title": "研习录 · 期末知识馆",
+        "source": "study-atelier/index.html"
+      }
+    ]
+  },
+  {
+    "path": "whole-building",
+    "name": "全楼都知道",
+    "category": "剧本工作台",
+    "entry": "whole-building/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "whole-building/",
+        "title": "全楼都知道 · 剧本",
+        "source": "whole-building/index.html"
+      }
+    ]
+  },
+  {
+    "path": "zai-zhuan-yi-quan",
+    "name": "再转一圈",
+    "category": "剧本工作台",
+    "entry": "zai-zhuan-yi-quan/",
+    "legacy": true,
+    "pages": [
+      {
+        "path": "zai-zhuan-yi-quan/",
+        "title": "再转一圈 · 31镜多视角制作工作台",
+        "source": "zai-zhuan-yi-quan/index.html"
+      }
+    ]
+  }
+]
