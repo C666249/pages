@@ -1,0 +1,142 @@
+[
+  {
+    "path": "whole-building",
+    "name": "全楼都知道",
+    "category": "剧本工作台",
+    "entry": "whole-building/",
+    "legacy": true
+  },
+  {
+    "path": "cet6-review",
+    "name": "Six 六级复盘",
+    "category": "学习工具",
+    "entry": "cet6-review/v2.4/",
+    "legacy": true
+  },
+  {
+    "path": "glassmatch",
+    "name": "GlassMatch 六级阅读",
+    "category": "学习工具",
+    "entry": "glassmatch/",
+    "legacy": true
+  },
+  {
+    "path": "glassmatch-v42",
+    "name": "GlassMatch V4.2",
+    "category": "历史版本",
+    "entry": "glassmatch-v42/",
+    "legacy": true
+  },
+  {
+    "path": "mao-speech",
+    "name": "读书班小组研讨",
+    "category": "课程汇报",
+    "entry": "mao-speech/",
+    "legacy": true
+  },
+  {
+    "path": "bie-gua-dian-hua",
+    "name": "别挂电话",
+    "category": "剧本工作台",
+    "entry": "bie-gua-dian-hua/",
+    "legacy": true
+  },
+  {
+    "path": "na-sheng-ma",
+    "name": "那声妈",
+    "category": "剧本工作台",
+    "entry": "na-sheng-ma/",
+    "legacy": true
+  },
+  {
+    "path": "zai-zhuan-yi-quan",
+    "name": "再转一圈",
+    "category": "剧本工作台",
+    "entry": "zai-zhuan-yi-quan/",
+    "legacy": true
+  },
+  {
+    "path": "dreamscape",
+    "name": "Dreamscape AR",
+    "category": "交互作品",
+    "entry": "dreamscape/",
+    "legacy": true
+  },
+  {
+    "path": "criminal-procedure",
+    "name": "诉研 · 刑事诉讼法",
+    "category": "学习工具",
+    "entry": "criminal-procedure/",
+    "legacy": true
+  },
+  {
+    "path": "discipline-exam",
+    "name": "督察备考",
+    "category": "学习工具",
+    "entry": "discipline-exam/",
+    "legacy": true
+  },
+  {
+    "path": "discipline-article-quiz",
+    "name": "条款序号速记",
+    "category": "学习工具",
+    "entry": "discipline-article-quiz/",
+    "legacy": true
+  },
+  {
+    "path": "npa-discipline",
+    "name": "纪律研习室",
+    "category": "学习工具",
+    "entry": "npa-discipline/",
+    "legacy": true
+  },
+  {
+    "path": "political-theory-2026",
+    "name": "知序 · 政治理论",
+    "category": "学习工具",
+    "entry": "political-theory-2026/",
+    "legacy": true
+  },
+  {
+    "path": "semester-review",
+    "name": "知序 · 学习工坊",
+    "category": "学习工具",
+    "entry": "semester-review/",
+    "legacy": true
+  },
+  {
+    "path": "rewarder",
+    "name": "拾光奖励",
+    "category": "交互作品",
+    "entry": "rewarder/",
+    "legacy": true
+  },
+  {
+    "path": "study-atelier",
+    "name": "研习录 · 期末知识馆",
+    "category": "学习工具",
+    "entry": "study-atelier/",
+    "legacy": true
+  },
+  {
+    "path": "management",
+    "name": "管理学独立思维导图",
+    "category": "历史版本",
+    "entry": "management/chapter-03/",
+    "legacy": true
+  },
+  {
+    "path": "fmv",
+    "name": "FMV 网页动效展示",
+    "category": "动效展示",
+    "entry": "fmv/",
+    "legacy": true
+  },
+  {
+    "path": "stream-test.html",
+    "name": "流式渲染测试",
+    "category": "实验展示",
+    "entry": "stream-test.html",
+    "legacy": true
+  }
+]
