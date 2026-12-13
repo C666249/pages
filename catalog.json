@@ -384,6 +384,20 @@
     ]
   },
   {
+    "path": "spss-review",
+    "name": "SPSS 27 上机复习｜实机图解合集",
+    "category": "其他网页",
+    "entry": "spss-review/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "spss-review/",
+        "title": "SPSS 27 上机复习｜实机图解合集",
+        "source": "spss-review/index.html"
+      }
+    ]
+  },
+  {
     "path": "stream-test.html",
     "name": "流式渲染测试",
     "category": "实验展示",

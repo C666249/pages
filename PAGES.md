@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 20 个项目、52 个 HTML 页面（含历史版本及子页）。
+共 21 个项目、53 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | 知序 · 政治理论 | 学习工具 | [打开](https://c666249.github.io/pages/political-theory-2026/) | [旧链接](https://c666249.github.io/study-hub/political-theory-2026/) | [源码](https://github.com/C666249/pages/tree/main/political-theory-2026) |
 | 拾光奖励 | 交互作品 | [打开](https://c666249.github.io/pages/rewarder/) | [旧链接](https://c666249.github.io/study-hub/rewarder/) | [源码](https://github.com/C666249/pages/tree/main/rewarder) |
 | 知序 · 学习工坊 | 学习工具 | [打开](https://c666249.github.io/pages/semester-review/) | [旧链接](https://c666249.github.io/study-hub/semester-review/) | [源码](https://github.com/C666249/pages/tree/main/semester-review) |
+| SPSS 27 上机复习｜实机图解合集 | 其他网页 | [打开](https://c666249.github.io/pages/spss-review/) | — | [源码](https://github.com/C666249/pages/tree/main/spss-review) |
 | 流式渲染测试 | 实验展示 | [打开](https://c666249.github.io/pages/stream-test.html) | [旧链接](https://c666249.github.io/study-hub/stream-test.html) | [源码](https://github.com/C666249/pages/tree/main/stream-test.html) |
 | 研习录 · 期末知识馆 | 学习工具 | [打开](https://c666249.github.io/pages/study-atelier/) | [旧链接](https://c666249.github.io/study-hub/study-atelier/) | [源码](https://github.com/C666249/pages/tree/main/study-atelier) |
 | 全楼都知道 | 剧本工作台 | [打开](https://c666249.github.io/pages/whole-building/) | [旧链接](https://c666249.github.io/study-hub/whole-building/) | [源码](https://github.com/C666249/pages/tree/main/whole-building) |
@@ -108,6 +109,9 @@
 ### 知序 · 学习工坊
 - [准备原始 PDF · 知序 · semester-review/assets/download.html](https://c666249.github.io/pages/semester-review/assets/download.html) · [旧址](https://c666249.github.io/study-hub/semester-review/assets/download.html)
 - [知序 · 学习工坊 · semester-review/](https://c666249.github.io/pages/semester-review/) · [旧址](https://c666249.github.io/study-hub/semester-review/)
+
+### SPSS 27 上机复习｜实机图解合集
+- [SPSS 27 上机复习｜实机图解合集 · spss-review/](https://c666249.github.io/pages/spss-review/)
 
 ### 流式渲染测试
 - [Stream Test · stream-test.html](https://c666249.github.io/pages/stream-test.html) · [旧址](https://c666249.github.io/study-hub/stream-test.html)
