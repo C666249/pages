@@ -172,6 +172,11 @@
         "path": "criminal-reader/v0.8/",
         "title": "刑诉 · 原书阅读器",
         "source": "criminal-reader/v0.8/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.9/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.9/index.html"
       }
     ]
   },
