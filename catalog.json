@@ -258,6 +258,11 @@
         "path": "fmv/lite.html",
         "title": "FMV Lite · 动效备用目录",
         "source": "fmv/lite.html"
+      },
+      {
+        "path": "fmv/page-curl/v1.0/",
+        "title": "纸张卷曲与斜角翻页 · FMV 交互实验室 1.0",
+        "source": "fmv/page-curl/v1.0/index.html"
       }
     ]
   },

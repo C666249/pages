@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 22 个项目、64 个 HTML 页面（含历史版本及子页）。
+共 22 个项目、65 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -84,6 +84,7 @@
 - [FMV / Motion Atlas — 交互动效展厅 · fmv/](https://c666249.github.io/pages/fmv/) · [旧址](https://c666249.github.io/study-hub/fmv/)
 - [FMV · 笔画生长实验室 · fmv/ink-growth/](https://c666249.github.io/pages/fmv/ink-growth/) · [旧址](https://c666249.github.io/study-hub/fmv/ink-growth/)
 - [FMV Lite · 动效备用目录 · fmv/lite.html](https://c666249.github.io/pages/fmv/lite.html) · [旧址](https://c666249.github.io/study-hub/fmv/lite.html)
+- [纸张卷曲与斜角翻页 · FMV 交互实验室 1.0 · fmv/page-curl/v1.0/](https://c666249.github.io/pages/fmv/page-curl/v1.0/) · [旧址](https://c666249.github.io/study-hub/fmv/page-curl/v1.0/)
 
 ### GlassMatch 六级阅读
 - [GlassMatch V4.2 · 六级阅读 · glassmatch/](https://c666249.github.io/pages/glassmatch/) · [旧址](https://c666249.github.io/study-hub/glassmatch/)
