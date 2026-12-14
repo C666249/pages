@@ -132,6 +132,46 @@
         "path": "criminal-reader/",
         "title": "刑诉 · 原书阅读器",
         "source": "criminal-reader/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.1/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.1/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.2/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.2/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.3/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.3/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.4/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.4/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.5/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.5/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.6/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.6/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.7/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.7/index.html"
+      },
+      {
+        "path": "criminal-reader/v0.8/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/v0.8/index.html"
       }
     ]
   },

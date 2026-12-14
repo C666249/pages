@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 22 个项目、54 个 HTML 页面（含历史版本及子页）。
+共 22 个项目、62 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -58,6 +58,14 @@
 
 ### 刑诉 · 原书阅读器
 - [刑诉 · 原书阅读器 · criminal-reader/](https://c666249.github.io/pages/criminal-reader/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.1/](https://c666249.github.io/pages/criminal-reader/v0.1/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.2/](https://c666249.github.io/pages/criminal-reader/v0.2/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.3/](https://c666249.github.io/pages/criminal-reader/v0.3/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.4/](https://c666249.github.io/pages/criminal-reader/v0.4/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.5/](https://c666249.github.io/pages/criminal-reader/v0.5/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.6/](https://c666249.github.io/pages/criminal-reader/v0.6/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.7/](https://c666249.github.io/pages/criminal-reader/v0.7/)
+- [刑诉 · 原书阅读器 · criminal-reader/v0.8/](https://c666249.github.io/pages/criminal-reader/v0.8/)
 
 ### 条款序号速记
 - [条款序号速记 · 督察备考 · discipline-article-quiz/](https://c666249.github.io/pages/discipline-article-quiz/) · [旧址](https://c666249.github.io/study-hub/discipline-article-quiz/)
