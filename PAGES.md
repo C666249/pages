@@ -2,13 +2,14 @@
 
 此目录由每次 main 发布自动生成。
 
-共 21 个项目、53 个 HTML 页面（含历史版本及子页）。
+共 22 个项目、54 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
 | 别挂电话 | 剧本工作台 | [打开](https://c666249.github.io/pages/bie-gua-dian-hua/) | [旧链接](https://c666249.github.io/study-hub/bie-gua-dian-hua/) | [源码](https://github.com/C666249/pages/tree/main/bie-gua-dian-hua) |
 | Six 六级复盘 | 学习工具 | [打开](https://c666249.github.io/pages/cet6-review/v2.4/) | [旧链接](https://c666249.github.io/study-hub/cet6-review/v2.4/) | [源码](https://github.com/C666249/pages/tree/main/cet6-review) |
 | 诉研 · 刑事诉讼法 | 学习工具 | [打开](https://c666249.github.io/pages/criminal-procedure/) | [旧链接](https://c666249.github.io/study-hub/criminal-procedure/) | [源码](https://github.com/C666249/pages/tree/main/criminal-procedure) |
+| 刑诉 · 原书阅读器 | 其他网页 | [打开](https://c666249.github.io/pages/criminal-reader/) | — | [源码](https://github.com/C666249/pages/tree/main/criminal-reader) |
 | 条款序号速记 | 学习工具 | [打开](https://c666249.github.io/pages/discipline-article-quiz/) | [旧链接](https://c666249.github.io/study-hub/discipline-article-quiz/) | [源码](https://github.com/C666249/pages/tree/main/discipline-article-quiz) |
 | 督察备考 | 学习工具 | [打开](https://c666249.github.io/pages/discipline-exam/) | [旧链接](https://c666249.github.io/study-hub/discipline-exam/) | [源码](https://github.com/C666249/pages/tree/main/discipline-exam) |
 | Dreamscape AR | 交互作品 | [打开](https://c666249.github.io/pages/dreamscape/) | [旧链接](https://c666249.github.io/study-hub/dreamscape/) | [源码](https://github.com/C666249/pages/tree/main/dreamscape) |
@@ -54,6 +55,9 @@
 
 ### 诉研 · 刑事诉讼法
 - [诉研 · 刑事诉讼法学习空间 · criminal-procedure/](https://c666249.github.io/pages/criminal-procedure/) · [旧址](https://c666249.github.io/study-hub/criminal-procedure/)
+
+### 刑诉 · 原书阅读器
+- [刑诉 · 原书阅读器 · criminal-reader/](https://c666249.github.io/pages/criminal-reader/)
 
 ### 条款序号速记
 - [条款序号速记 · 督察备考 · discipline-article-quiz/](https://c666249.github.io/pages/discipline-article-quiz/) · [旧址](https://c666249.github.io/study-hub/discipline-article-quiz/)

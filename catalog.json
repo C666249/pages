@@ -122,6 +122,20 @@
     ]
   },
   {
+    "path": "criminal-reader",
+    "name": "刑诉 · 原书阅读器",
+    "category": "其他网页",
+    "entry": "criminal-reader/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "criminal-reader/",
+        "title": "刑诉 · 原书阅读器",
+        "source": "criminal-reader/index.html"
+      }
+    ]
+  },
+  {
     "path": "discipline-article-quiz",
     "name": "条款序号速记",
     "category": "学习工具",
