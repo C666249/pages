@@ -1,0 +1,20 @@
+{
+  "asset": "FMV-READER-PAGE-CURL-001",
+  "versions": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "frozen": true,
+      "path": "v1.0/",
+      "url": "https://c666249.github.io/FMV/docs/page-curl/v1.0/",
+      "mirror": "https://c666249.github.io/pages/fmv/page-curl/v1.0/",
+      "gitTree": "6e382f8474356322c48e0a37c5b57fe3aa4f3a05",
+      "dependencies": "local ES modules only",
+      "sha256": {
+        "index.html": "08e4e85e994f18acc304ac3b480ad1a3b945cfb0f4cef04bd27dd567f66bf397",
+        "lab.js": "9de1f0eec312bd4aa57a229f2bd52fe1c247fba75eb20f93dd8a297060dd7911",
+        "page-curl.js": "233da4ab372cb4fadd7c6ef7835a36db9eda99b88857f8d964c0f3bddd7985a9"
+      }
+    }
+  ]
+}

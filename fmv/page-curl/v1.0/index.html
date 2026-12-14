@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>纸张卷曲与斜角翻页 · FMV 交互实验室 1.0</title>
+<style>
+:root{--canvas:#f1f5f6;--ink:#142f38;--muted:#526f78;--line:#cfdddf;--surface:#ffffffac;--accent:#146278;--onAccent:#fff;--hover:#e0ecee;--stage:#dbe9eb;--mist:#eff8f8;--ease:cubic-bezier(.22,1,.36,1)}
+@media(prefers-color-scheme:dark){:root{--canvas:#111f26;--ink:#edf5f7;--muted:#a5bcc3;--line:#334953;--surface:#1d3139;--accent:#8cdbdd;--onAccent:#132b33;--hover:#253f49;--stage:#223d48;--mist:#254550}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;outline-offset:4px;text-decoration:none}
+button{border:0;cursor:pointer;padding:0 17px;border-radius:15px;font-size:14px;font-weight:560;background:var(--surface);transition:transform 180ms var(--ease),background .2s,color .2s}
+button:active{transform:scale(.97)}
+button.solid,[aria-pressed="true"]{background:var(--accent);color:var(--onAccent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(hover:hover){button:hover:not(.solid,[aria-pressed=true]){background:var(--hover)}a:hover{text-decoration:underline;text-underline-offset:5px}}
+svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header,footer,main{width:min(1230px,calc(100% - 10vw));margin:auto}
+header,footer,.label,.transport,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:clamp(66px,10vh,105px)}
+.brand{font:660 16px/1 system-ui;letter-spacing:.08em;display:flex;gap:9px;align-items:center}
+.brand span{color:var(--muted);font:500 13px system-ui;letter-spacing:.04em;padding-left:14px;border-left:1px solid var(--line);margin-left:6px}
+.brand svg{width:28px;height:28px;color:var(--accent)}
+header a,footer{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);grid-template-rows:auto auto;gap:24px clamp(40px,6vw,86px);align-content:center}
+.heading{grid-column:2;align-self:end}
+h1{font-size:clamp(34px,3.5vw,56px);font-weight:620;line-height:1.15;letter-spacing:-.04em;margin:8px 0 14px}
+p{margin:0;color:var(--muted);line-height:1.7}
+.stage{position:relative;grid-area:1/1/3/2;display:grid;place-items:center;align-content:center;gap:20px;padding:32px;
+ background:radial-gradient(ellipse at 29% 21%,var(--mist),transparent 74%),var(--stage);border-radius:26px;min-height:clamp(588px,78svh,850px)}
+.paper{width:min(100%,clamp(300px,46svh,513px));aspect-ratio:3/4;background:white;position:relative;box-shadow:0 2px 4px #12364118,0 14px 30px #14334020,0 35px 68px #1939450e;touch-action:none;cursor:grab;user-select:none}
+.paper:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.transport{width:min(340px,100%);z-index:1}
+.transport button{width:46px;padding:0;border-radius:50%;background:transparent}
+.transport span{font-variant-numeric:tabular-nums;letter-spacing:.06em;font-size:13px}
+label,.label{font-size:14px;font-weight:550}
+fieldset{border:none;padding:0;margin:0 0 18px}
+legend{padding:0;margin:0 0 10px;font-size:14px;font-weight:550}
+.settings{align-self:start}
+.segments{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border-radius:17px;padding:4px}
+.segments button:not([aria-pressed="true"]){background:none;color:var(--muted)}
+.segments button{min-width:0;gap:5px;padding:0 6px;font-size:13px}
+.output{color:var(--accent);font:600 14px/1.35 system-ui;font-variant-numeric:tabular-nums}
+input{cursor:pointer;display:block;margin:0 0 9px;width:100%;height:44px;accent-color:var(--accent);background:none}
+input[type=range]{appearance:none;background:linear-gradient(to right,var(--accent) var(--pos,0%),var(--line) var(--pos,0%)) center/100% 4px no-repeat}
+input::-webkit-slider-thumb{appearance:none;box-shadow:0 3px 8px #28495729;background:var(--accent);border:3px solid var(--canvas);border-radius:50%;width:23px;height:23px}
+input::-moz-range-thumb{background:var(--accent);border:3px solid var(--canvas);border-radius:50%;width:18px;height:18px}
+.pair{margin-top:12px}
+.pair button{min-height:51px;flex:1}
+.status{display:flex;align-items:center;gap:7px;font-size:12px;margin-top:19px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:20px}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+footer{padding:18px 0 max(22px,env(safe-area-inset-bottom));flex-wrap:wrap}
+footer span{letter-spacing:.06em;font:12px ui-monospace,monospace}
+footer svg,header a svg{width:18px;height:18px}
+@media(max-width:800px){
+ header,footer,main{width:calc(100% - 36px)}
+ header{height:56px}
+ .brand{font-size:14px;gap:6px}.brand span{font-size:12px;padding-left:9px;margin-left:3px}
+ .brand svg{width:25px}
+ header a,footer,footer span{font-size:11px}
+ main{grid-template-columns:1fr;gap:18px}
+ .heading{grid-column:1}
+ h1{font-size:27px;letter-spacing:-.03em;margin:6px 0 7px}
+ p{font-size:13px;line-height:1.6}
+ .stage{grid-area:auto;min-height:0;padding:18px 22px 5px;border-radius:21px;gap:9px}
+ .paper{width:min(100%,clamp(190px,32svh,390px))}
+ .transport{width:100%}
+ .settings{align-self:auto}
+ fieldset{margin:0 0 12px}
+ legend{margin-bottom:7px}
+ .pair button{padding:0 8px;min-height:47px}
+ .pair{margin-top:4px}
+ input{margin-bottom:2px}
+ .status{margin-top:13px}
+ footer{padding-top:6px;gap:4px}
+}
+@media(min-width:650px) and (max-height:560px) and (orientation:landscape){
+ header,footer,main{width:calc(100% - 48px)}
+ header{height:51px}
+ .heading{grid-column:2}
+ main{grid-template-columns:1fr 1fr;gap:16px 32px}
+ .stage{grid-area:1/1/3/2;align-self:start;min-height:0;padding:16px 20px 5px;gap:6px}
+ .paper{width:min(100%,max(192px,46svh))}
+ .status{font-size:11px}
+ h1{font-size:28px}
+ p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18C9 17 9 5 15 4h5c-5 1-5 13-11 14zM5 12c2-2 3-6 5-8M14 18c2-2 3-6 5-8"/></svg>FMV<span>动效实验室</span></div>
+ <a href="https://github.com/C666249/FMV/blob/main/skills/fluid-motion-vault/references/motion/reader-page-curl.md">技术说明<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h14v-5M13 5h6v6M19 5l-9 9"/></svg></a>
+</header>
+<main id="lab">
+ <div class="heading">
+  <h1>纸张卷曲与斜角翻页</h1>
+  <p id="hint">从左、右页角向内拖动，拉回松手即可取消。<br>拖动进度条，停在任意角度看折痕和背面。</p>
+ </div>
+ <section class="stage" aria-label="翻页预览">
+  <div class="paper" data-paper tabindex="0" role="group" aria-label="山海图册，左右方向键翻页" aria-describedby="hint">
+   <canvas data-current></canvas><canvas data-fold hidden></canvas>
+  </div>
+  <div class="transport">
+   <button type="button" data-prev aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+   <span data-caption aria-live="polite"></span>
+   <button type="button" data-next aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+ </section>
+ <section class="settings" aria-label="翻页参数">
+  <fieldset>
+   <legend>起折位置</legend>
+   <div class="segments">
+    <button type="button" data-origin="0.05" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10l6 6v10H4zM14 4v6h6"/></svg>上角</button>
+    <button type="button" data-origin="0.5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q-5 8 0 16H4zM13 4q-3 8 0 16"/></svg>页边</button>
+    <button type="button" data-origin="0.95" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM20 14h-6v6"/></svg>下角</button>
+   </div>
+  </fieldset>
+  <div class="label"><label for="amount">翻页进度</label><span class="output" data-amount></span></div>
+  <input id="amount" type="range" min="0" max="1000" value="0" aria-valuetext="0%">
+  <div class="label"><label for="duration">整页演示时长</label><span class="output" data-duration></span></div>
+  <input id="duration" type="range" min="320" max="1800" step="20" value="840">
+  <div class="pair">
+   <button type="button" data-return><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 4 8l6-6M4 8h10a6.5 6.5 0 0 1 0 13h-2"/></svg>收回本页</button>
+   <button type="button" class="solid" data-turn><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 5l10 7-10 7z"/></svg>继续翻页</button>
+  </div>
+  <div class="status" data-status></div>
+ </section>
+</main>
+<footer>
+ <span>FMV-READER-PAGE-CURL-001</span>
+ <a href="./page-curl.js">渲染器源码<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></a>
+</footer>
+<script type="module">
+import { mountCurlLab } from './lab.js';
+const mount = () => mountCurlLab(document.querySelector('#lab'), {initial:location.hash==='#inspect' ? .31 : 0});
+let demo = mount();
+addEventListener('pagehide', () => { demo.destroy(); demo = null; });
+addEventListener('pageshow', () => { if (!demo) demo = mount(); });
+</script>
+</body>
+</html>
+
