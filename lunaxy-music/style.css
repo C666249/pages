@@ -62,3 +62,8 @@ figure{margin:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}.pill:hover{transform:none}}
 .feature .phone{align-self:end}
 .glass-crop{display:block;max-width:100%;height:auto;margin-top:15px;border-radius:16px;box-shadow:0 10px 26px #1a23402b}
+.feature p.evidence-note{font-size:12px;color:#4b5e78}
+
+.hero-evidence{position:absolute;bottom:-20px;margin:0;font-size:11px;color:#44516e;text-align:center;z-index:1}.feature p.evidence-note a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.hero-evidence{bottom:-3px}}
+.brand img{border-radius:8px}
