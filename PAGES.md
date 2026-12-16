@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 22 个项目、66 个 HTML 页面（含历史版本及子页）。
+共 23 个项目、67 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@
 | FMV 网页动效展示 | 动效展示 | [打开](https://c666249.github.io/pages/fmv/) | [旧链接](https://c666249.github.io/study-hub/fmv/) | [源码](https://github.com/C666249/pages/tree/main/fmv) |
 | GlassMatch 六级阅读 | 学习工具 | [打开](https://c666249.github.io/pages/glassmatch/) | [旧链接](https://c666249.github.io/study-hub/glassmatch/) | [源码](https://github.com/C666249/pages/tree/main/glassmatch) |
 | GlassMatch V4.2 | 历史版本 | [打开](https://c666249.github.io/pages/glassmatch-v42/) | [旧链接](https://c666249.github.io/study-hub/glassmatch-v42/) | [源码](https://github.com/C666249/pages/tree/main/glassmatch-v42) |
+| Lunaxy Music · Android 播放器 | 交互作品 | [打开](https://c666249.github.io/pages/lunaxy-music/) | — | [源码](https://github.com/C666249/pages/tree/main/lunaxy-music) |
 | 管理学独立思维导图 | 历史版本 | [打开](https://c666249.github.io/pages/management/chapter-03/) | [旧链接](https://c666249.github.io/study-hub/management/chapter-03/) | [源码](https://github.com/C666249/pages/tree/main/management) |
 | 读书班小组研讨 | 课程汇报 | [打开](https://c666249.github.io/pages/mao-speech/) | [旧链接](https://c666249.github.io/study-hub/mao-speech/) | [源码](https://github.com/C666249/pages/tree/main/mao-speech) |
 | 那声妈 | 剧本工作台 | [打开](https://c666249.github.io/pages/na-sheng-ma/) | [旧链接](https://c666249.github.io/study-hub/na-sheng-ma/) | [源码](https://github.com/C666249/pages/tree/main/na-sheng-ma) |
@@ -92,6 +93,9 @@
 
 ### GlassMatch V4.2
 - [GlassMatch V4.2 · 六级阅读 · glassmatch-v42/](https://c666249.github.io/pages/glassmatch-v42/) · [旧址](https://c666249.github.io/study-hub/glassmatch-v42/)
+
+### Lunaxy Music · Android 播放器
+- [Lunaxy Music · 把喜欢的歌，放在一起 · lunaxy-music/](https://c666249.github.io/pages/lunaxy-music/)
 
 ### 管理学独立思维导图
 - [第三章 · 决策与决策过程 · management/chapter-03/](https://c666249.github.io/pages/management/chapter-03/) · [旧址](https://c666249.github.io/study-hub/management/chapter-03/)

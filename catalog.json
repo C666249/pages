@@ -300,6 +300,20 @@
     ]
   },
   {
+    "path": "lunaxy-music",
+    "name": "Lunaxy Music · Android 播放器",
+    "category": "交互作品",
+    "entry": "lunaxy-music/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "lunaxy-music/",
+        "title": "Lunaxy Music · 把喜欢的歌，放在一起",
+        "source": "lunaxy-music/index.html"
+      }
+    ]
+  },
+  {
     "path": "management",
     "name": "管理学独立思维导图",
     "category": "历史版本",
