@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8f7"><script id="reader-version-router">/* Keep the fixed reader URL for V0.10; explicit version links stay archived. */
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8f7"><script id="reader-version-router">/* Keep the fixed reader URL for V0.11; explicit version links stay archived. */
 (()=>{const u=new URL(location.href),v=u.searchParams.get("v");
-const releases=new Set(["0.1","0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","0.10"]);
+const releases=new Set(["0.1","0.2","0.3","0.4","0.5","0.6","0.7","0.8","0.9","0.10","0.11"]);
 if(!releases.has(v))return;
 u.pathname=u.pathname.replace(/(?:index\.html)?$/,"").replace(/\/?$/,"/")+"v"+v+"/";
 u.searchParams.delete("v");location.replace(u.href);
-})();</script><title>刑诉 · 原书阅读器</title><style>
+})();</script><meta name="reader-release" content="0.11"><title>刑诉 · 原书阅读器</title><style>
 *{box-sizing:border-box} :root{--ink:#233d3c;--muted:#69817e;--accent:#207e73;--line:#dce8e4;--bg:#f3f7f5}body{margin:0;font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;display:flex;flex-direction:column}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;border-radius:12px;padding:10px 12px;transition:background .2s,transform .2s cubic-bezier(.22,1,.36,1)}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.38;cursor:default}.primary{background:var(--accent);color:white;font-weight:650}.soft{background:#e3f0eb;color:var(--accent)}header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#ffffffed;border-bottom:1px solid var(--line);z-index:5}header h1{font-size:18px;line-height:1.2;margin:0;letter-spacing:-.04em}small,.muted{color:var(--muted);font-size:12px}.brand{margin-right:auto}.logo{display:grid;place-items:center;background:#207e73;color:#fff;width:37px;height:37px;border-radius:12px;font-weight:700;font-size:18px;flex:none}.layout{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:0}aside{overflow:auto;background:#fbfdfc;padding:15px;border-right:1px solid var(--line);scrollbar-width:thin}#right{border-right:0;border-left:1px solid var(--line)}h2{font-size:15px;margin:4px 0 12px}h3{font-size:13px;color:var(--muted);margin:20px 0 8px}.toc button,.result,.saved{display:flex;align-items:center;gap:8px;width:100%;text-align:left;justify-content:space-between;padding:9px 10px;margin:3px 0;line-height:1.45}.toc button.active{background:#dceee8;color:#166f63;font-weight:650}.toc button span:first-child{flex:1}.toc .unloaded{color:#83938f}details{margin-bottom:7px}summary{cursor:pointer;font-weight:650;padding:7px 4px}.reader{display:flex;flex-direction:column;min-width:0;min-height:0}.strip{display:flex;align-items:center;justify-content:space-between;padding:7px 13px;color:var(--muted);font-size:12px;gap:8px}.stage{flex:1;overflow:auto;min-height:0;position:relative;display:flex;align-items:flex-start;justify-content:center;padding:8px 12px 18px;background:#e9eeeb;touch-action:pan-x pan-y;overscroll-behavior:contain}.paper{flex:none;max-width:none;display:block;background:white;box-shadow:0 3px 20px #233d3c22;animation:arrive .28s cubic-bezier(.22,1,.36,1)}@keyframes arrive{from{opacity:.5;transform:translateX(var(--dir,8px))}to{opacity:1;transform:translateX(0)}}.placeholder{align-self:center;max-width:420px;text-align:center;padding:25px;background:#ffffffed;border-radius:20px;margin:auto}.placeholder h2{font-size:22px;margin:12px 0}.controls{padding:9px 12px max(9px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:8px;background:white;border-top:1px solid var(--line);flex-wrap:wrap}.controls input{width:58px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:7px}.controls button{padding:8px 12px}.progress{height:3px;background:#dbe8e2}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}.search{display:flex;gap:6px;margin-bottom:10px}.search input{min-width:0;width:100%;border:1px solid var(--line);background:linear-gradient(#f4f8f6,#fff);padding:11px;border-radius:13px}.result,.saved{background:#eef5f1;display:block}.result strong{display:block;font-size:13px}.result small{display:block;overflow-wrap:anywhere}.node{margin:10px 0 10px 10px;padding-left:16px;border-left:1px solid #9bc4b9;position:relative;animation:grow .3s ease both}.node:before{content:"";position:absolute;left:0;top:18px;width:15px;height:1px;background:#9bc4b9;transform-origin:left;animation:line .3s ease both}@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes grow{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}.node summary{background:#e4f0eb;border-radius:12px;padding:9px;color:#266d60}.node button{background:#fff;border:1px solid var(--line);margin-top:7px;width:100%;text-align:left}.root{background:#207e73;color:white;border-radius:14px;padding:13px;font-weight:650}.mobile{display:none}#notice{font-size:12px;color:#526d66;padding:5px 13px;background:#f1f8f4;border-bottom:1px solid var(--line);min-height:28px}#notice:empty{display:none}.vol{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:6px 0}.vol button{padding:5px 9px}dialog{border:0;border-radius:22px;padding:22px;max-width:min(460px,94vw);width:100%;color:var(--ink);box-shadow:0 16px 70px #143b3860}dialog::backdrop{background:#183d3850}dialog select{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;margin:10px 0}dialog .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.navbtn svg{width:17px;height:17px;vertical-align:middle}.hide{display:none!important}@media(max-width:950px){.layout{grid-template-columns:1fr}.mobile{display:inline-flex}aside{position:fixed;top:0;bottom:0;z-index:20;width:min(88vw,340px);box-shadow:0 0 40px #203d3b35;transition:transform .32s cubic-bezier(.22,1,.36,1);visibility:hidden}#left{left:0;transform:translateX(-102%)}#right{right:0;transform:translateX(102%)}aside.open{visibility:visible;transform:none!important}header{padding:9px 10px;gap:6px}header h1{font-size:16px}.logo{width:32px;height:32px}header button{padding:8px}#shade.open{position:fixed;inset:0;background:#19382e45;z-index:19}.stage{padding:5px 0 12px}.controls{gap:4px}.controls button{padding:8px 9px}.brand small{font-size:10px}}@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 /* V0.2: overlay chrome, stable paper geometry, unified drawers */
 body{position:relative;overflow:hidden;background:#e9eeeb}
@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,summary:focus
 @media(pointer:coarse){button:focus,summary:focus,a:focus,[role="button"]:focus{outline:none;box-shadow:none}body.keyboard-nav button:focus-visible,body.keyboard-nav summary:focus-visible,body.keyboard-nav a:focus-visible,body.keyboard-nav [role="button"]:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}}
 /* V0.5 shared knowledge route */
 .knowledge-list{display:grid;gap:10px}.knowledge-card{display:block;text-align:left;width:100%;background:#fff;box-shadow:0 3px 12px #23463c0b;border:1px solid #e0eae5;padding:15px 14px;border-radius:16px}.knowledge-card strong{display:block;font-size:15px;line-height:1.5;margin:4px 0}.knowledge-card small{display:block}.knowledge-card.current{border-color:#93c2b4;background:#f2faf6}.knowledge-route{position:fixed;inset:0;z-index:40;background:#f5f4f1;display:flex;flex-direction:column;animation:knowledgeIn .28s cubic-bezier(.18,.78,.23,1)}.knowledge-route iframe{border:0;width:100%;height:100%;flex:1;min-height:0;display:block;opacity:0;transition:opacity .18s}.knowledge-route iframe.ready{opacity:1}.knowledge-wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:24px}.knowledge-wait[hidden]{display:none}.knowledge-wait a{color:#207e73}.knowledge-back{position:absolute;top:12px;left:12px}.knowledge-route.closing{pointer-events:none;animation:knowledgeOut .18s ease both}@keyframes knowledgeIn{from{opacity:.3;transform:translate3d(0,9px,0)}to{opacity:1;transform:none}}@keyframes knowledgeOut{to{opacity:0;transform:translate3d(0,8px,0)}}@media(max-width:370px){header .brand h1{font-size:12px}header button[aria-label]{width:37px;min-width:37px;padding:7px}}
-/* V0.10: one transient textured sheet, chrome and document are independent. */
+/* One transient textured sheet, chrome and document are independent. */
 .paper{animation:none!important}
 .stage.turning{overflow:hidden}
 .curl-film,.curl-under{position:absolute;display:block;pointer-events:none;margin:0}
@@ -55,8 +55,9 @@ body.immersive:not(.agent-reading):not(.panel-left):not(.panel-right) #readerAge
 body.immersive #readerAgent:active{transform:scale(.92)}
 body > aside.map-agent-host{position:fixed;inset:0;width:auto;max-width:none;min-height:0;overflow:visible;visibility:visible;transform:none;padding:0;background:none;border:0;border-radius:0;box-shadow:none;z-index:45;transition:none}
 @media(prefers-reduced-motion:reduce){body.immersive #readerAgent{transition:none!important}}
-</style></head><body><header><div class="logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></div><div class="brand"><h1>刑诉 · 原书阅读器</h1><small>2026 背诵卷 · V0.10</small></div><button class="mobile soft" id="tocBtn" aria-label="目录" title="目录"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h2m3.5 0 9-.1M4.5 12h2m3.5 0 9 .1M4.5 18.5h2m3.5 0 9-.1"/></svg></button><button class="mobile soft" id="mapBtn" aria-label="知图与搜索" title="知图与搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.2a6.3 6.3 0 1 0 .1 12.6 6.3 6.3 0 0 0-.1-12.6Z"/><path d="m15.3 15.5 4.9 4.8"/></svg></button><button class="soft" id="knowledgeBtn" aria-label="知图" title="知图"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.7" y="9.4" width="5.3" height="5.3" rx="1.4"/><rect x="15.1" y="3.8" width="5.2" height="5.2" rx="1.4"/><rect x="15.1" y="15" width="5.2" height="5.2" rx="1.4"/><path d="M9 12h2c3.3 0 1.3-5.6 4.1-5.6M11 12c3.3 0 1.3 5.6 4.1 5.6"/></svg></button><button class="primary" id="importBtn" aria-label="导入 PDF" title="导入 PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2V3.7m-4.4 4.5L12 3.7l4.4 4.5M4.4 14.5v3.7q0 1.7 1.8 1.7h11.6q1.8 0 1.8-1.7v-3.7"/></svg></button></header><div id="notice" role="status"></div><div id="shade"></div><div class="layout"><aside id="left"><button class="mobile soft" id="closeLeft" aria-label="收起目录" title="收起目录"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><h2>全书目录</h2><div class="muted" id="coverage">本地导入后可阅读</div><div class="toc" id="toc"></div><h3>已导入分卷</h3><div id="vols"></div><h3>我的书签</h3><div id="marks"></div></aside><main class="reader"><div class="strip"><span id="chapter">准备阅读</span><span id="source">原始 PDF · 不压缩</span></div><div class="stage" id="stage"><div class="placeholder" id="empty"><div class="emptyIcon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></div><h2>打开你的教材</h2><p class="muted" id="emptyText">导入手机里的 PDF 分卷，原图在设备上保存，不上传到服务器。</p><button class="primary" id="emptyImport" aria-label="导入 PDF" title="导入 PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2V3.7m-4.4 4.5L12 3.7l4.4 4.5M4.4 14.5v3.7q0 1.7 1.8 1.7h11.6q1.8 0 1.8-1.7v-3.7"/></svg></button></div></div><div class="progress"><i id="progress"></i></div><div class="controls" role="toolbar" aria-label="阅读工具"><button class="navbtn soft" id="prev" aria-label="上一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m14.4 5.8-6.1 6.1 6.1 6.3"/></svg></button><input id="pageNo" type="number" min="1" max="260" value="9" aria-label="PDF 页码"><span class="muted">/ 260</span><button class="navbtn soft" id="next" aria-label="下一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 5.8 6.1 6.1-6.1 6.3"/></svg></button><button id="minus" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4a6.3 6.3 0 1 0 .1 12.6A6.3 6.3 0 0 0 10.2 4ZM7.4 10.3h5.7m1.7 4.6 5.3 5.2"/></svg></button><button id="fit" aria-label="适宽" title="适宽"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 8V5.8q0-1.5 1.5-1.5H8m8 0h2.2q1.5 0 1.5 1.5V8m0 8v2.2q0 1.5-1.5 1.5H16m-8 0H5.8q-1.5 0-1.5-1.5V16M5 12h14M8 9l-3 3 3 3m8-6 3 3-3 3"/></svg></button><button id="plus" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4a6.3 6.3 0 1 0 .1 12.6A6.3 6.3 0 0 0 10.2 4ZM7.4 10.3h5.7m-2.8-2.8v5.6m4.5 1.8 5.3 5.2"/></svg></button><button id="bookmark" aria-label="收藏" title="收藏"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 4.1h10.4q1 0 1 1v14.6l-6.2-4.1-6.2 4.1V5.1q0-1 1-1Z"/></svg></button></div></main><aside id="right"><button class="mobile soft" id="closeRight" aria-label="收起知图" title="收起知图"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><h2>关键词检索</h2><div class="search"><input id="query" placeholder="例如：认罪认罚、回避" autocomplete="off"><button class="soft" id="searchBtn" aria-label="搜索" title="搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.2a6.3 6.3 0 1 0 .1 12.6 6.3 6.3 0 0 0-.1-12.6Z"/><path d="m15.3 15.5 4.9 4.8"/></svg></button></div><small id="indexStatus">首卷考点索引已整理；全文取决于 PDF 文字层。</small><div id="results"></div><h3>章节知图</h3><div id="map"></div><p class="muted">与 Study Hub 共用原版知图引擎。专题按教材进度陆续收录。</p></aside></div><input type="file" id="files" accept="application/pdf,.pdf" hidden><dialog id="importDialog"><h2>导入教材分卷</h2><p id="filename"></p><label>请选择这份 PDF 对应的分卷</label><select id="slot"></select><p class="muted">每 30 页一卷，第 9 卷 20 页。也支持一次导入完整 260 页 PDF（将替换已有分卷，书签保留）。文件保存于当前浏览器，清理网站数据会删除它。</p><div class="actions"><button id="cancel" aria-label="取消" title="取消"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><button class="primary" id="confirm" aria-label="确认导入" title="确认导入"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="m5.4 12.2 4.2 4.1L19 6.6"/></svg></button></div></dialog><button type="button" id="readerAgent" aria-label="打开阅读 AI 助手" aria-expanded="false" title="阅读 AI 助手"><svg viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="reader-agent-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#e64d76"/><stop offset=".32" stop-color="#eab64b"/><stop offset=".62" stop-color="#438bed"/><stop offset="1" stop-color="#36b58e"/></linearGradient></defs><path fill="url(#reader-agent-gradient)" stroke="none" d="M24 2 C27 17 32 23 45 28 C32 33 27 39 24 54 C21 39 16 33 3 28 C16 23 21 17 24 2Z"/></svg></button><script type="module">
-import {PageCurl} from "./v0.10/page-curl.js";
+</style></head><body><header><div class="logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></div><div class="brand"><h1>刑诉 · 原书阅读器</h1><small>2026 背诵卷 · V0.11</small></div><button class="mobile soft" id="tocBtn" aria-label="目录" title="目录"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h2m3.5 0 9-.1M4.5 12h2m3.5 0 9 .1M4.5 18.5h2m3.5 0 9-.1"/></svg></button><button class="mobile soft" id="mapBtn" aria-label="知图与搜索" title="知图与搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.2a6.3 6.3 0 1 0 .1 12.6 6.3 6.3 0 0 0-.1-12.6Z"/><path d="m15.3 15.5 4.9 4.8"/></svg></button><button class="soft" id="knowledgeBtn" aria-label="知图" title="知图"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3.7" y="9.4" width="5.3" height="5.3" rx="1.4"/><rect x="15.1" y="3.8" width="5.2" height="5.2" rx="1.4"/><rect x="15.1" y="15" width="5.2" height="5.2" rx="1.4"/><path d="M9 12h2c3.3 0 1.3-5.6 4.1-5.6M11 12c3.3 0 1.3 5.6 4.1 5.6"/></svg></button><button class="primary" id="importBtn" aria-label="导入 PDF" title="导入 PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2V3.7m-4.4 4.5L12 3.7l4.4 4.5M4.4 14.5v3.7q0 1.7 1.8 1.7h11.6q1.8 0 1.8-1.7v-3.7"/></svg></button></header><div id="notice" role="status"></div><div id="shade"></div><div class="layout"><aside id="left"><button class="mobile soft" id="closeLeft" aria-label="收起目录" title="收起目录"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><h2>全书目录</h2><div class="muted" id="coverage">本地导入后可阅读</div><div class="toc" id="toc"></div><h3>已导入分卷</h3><div id="vols"></div><h3>我的书签</h3><div id="marks"></div></aside><main class="reader"><div class="strip"><span id="chapter">准备阅读</span><span id="source">原始 PDF · 不压缩</span></div><div class="stage" id="stage"><div class="placeholder" id="empty"><div class="emptyIcon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></div><h2>打开你的教材</h2><p class="muted" id="emptyText">导入手机里的 PDF 分卷，原图在设备上保存，不上传到服务器。</p><button class="primary" id="emptyImport" aria-label="导入 PDF" title="导入 PDF"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.2V3.7m-4.4 4.5L12 3.7l4.4 4.5M4.4 14.5v3.7q0 1.7 1.8 1.7h11.6q1.8 0 1.8-1.7v-3.7"/></svg></button></div></div><div class="progress"><i id="progress"></i></div><div class="controls" role="toolbar" aria-label="阅读工具"><button class="navbtn soft" id="prev" aria-label="上一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m14.4 5.8-6.1 6.1 6.1 6.3"/></svg></button><input id="pageNo" type="number" min="1" max="260" value="9" aria-label="PDF 页码"><span class="muted">/ 260</span><button class="navbtn soft" id="next" aria-label="下一页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m9.6 5.8 6.1 6.1-6.1 6.3"/></svg></button><button id="minus" aria-label="缩小" title="缩小"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4a6.3 6.3 0 1 0 .1 12.6A6.3 6.3 0 0 0 10.2 4ZM7.4 10.3h5.7m1.7 4.6 5.3 5.2"/></svg></button><button id="fit" aria-label="适宽" title="适宽"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 8V5.8q0-1.5 1.5-1.5H8m8 0h2.2q1.5 0 1.5 1.5V8m0 8v2.2q0 1.5-1.5 1.5H16m-8 0H5.8q-1.5 0-1.5-1.5V16M5 12h14M8 9l-3 3 3 3m8-6 3 3-3 3"/></svg></button><button id="plus" aria-label="放大" title="放大"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4a6.3 6.3 0 1 0 .1 12.6A6.3 6.3 0 0 0 10.2 4ZM7.4 10.3h5.7m-2.8-2.8v5.6m4.5 1.8 5.3 5.2"/></svg></button><button id="bookmark" aria-label="收藏" title="收藏"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 4.1h10.4q1 0 1 1v14.6l-6.2-4.1-6.2 4.1V5.1q0-1 1-1Z"/></svg></button></div></main><aside id="right"><button class="mobile soft" id="closeRight" aria-label="收起知图" title="收起知图"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><h2>关键词检索</h2><div class="search"><input id="query" placeholder="例如：认罪认罚、回避" autocomplete="off"><button class="soft" id="searchBtn" aria-label="搜索" title="搜索"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.2a6.3 6.3 0 1 0 .1 12.6 6.3 6.3 0 0 0-.1-12.6Z"/><path d="m15.3 15.5 4.9 4.8"/></svg></button></div><small id="indexStatus">首卷考点索引已整理；全文取决于 PDF 文字层。</small><div id="results"></div><h3>章节知图</h3><div id="map"></div><p class="muted">与 Study Hub 共用原版知图引擎。专题按教材进度陆续收录。</p></aside></div><input type="file" id="files" accept="application/pdf,.pdf" hidden><dialog id="importDialog"><h2>导入教材分卷</h2><p id="filename"></p><label>请选择这份 PDF 对应的分卷</label><select id="slot"></select><p class="muted">每 30 页一卷，第 9 卷 20 页。也支持一次导入完整 260 页 PDF（将替换已有分卷，书签保留）。文件保存于当前浏览器，清理网站数据会删除它。</p><div class="actions"><button id="cancel" aria-label="取消" title="取消"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m6.2 6.3 11.7 11.5M17.9 6.3 6.2 17.8"/></svg></button><button class="primary" id="confirm" aria-label="确认导入" title="确认导入"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="m5.4 12.2 4.2 4.1L19 6.6"/></svg></button></div></dialog><button type="button" id="readerAgent" aria-label="打开阅读 AI 助手" aria-expanded="false" title="阅读 AI 助手"><svg viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="reader-agent-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#e64d76"/><stop offset=".32" stop-color="#eab64b"/><stop offset=".62" stop-color="#438bed"/><stop offset="1" stop-color="#36b58e"/></linearGradient></defs><path fill="url(#reader-agent-gradient)" stroke="none" d="M24 2 C27 17 32 23 45 28 C32 33 27 39 24 54 C21 39 16 33 3 28 C16 23 21 17 24 2Z"/></svg></button><script type="module">
+import {PageCurl} from "./v0.11/page-curl.js";
+import {dragProgress,willTurn,settleDuration} from "./v0.11/turn-physics.js";
 const $=id=>document.getElementById(id), total=260;
 document.addEventListener("pointerdown",()=>document.body.classList.remove("keyboard-nav"),true);document.addEventListener("keydown",e=>{if(e.key==="Tab")document.body.classList.add("keyboard-nav")},true);
 const parts=[["第一编 基础原理",[[3,"刑事诉讼法概述"],[9,"刑事诉讼法的基本原则"]]],["第二编 通用制度",[[23,"刑事诉讼中的专门机关和诉讼参与人"],[34,"管辖"],[45,"回避"],[50,"辩护与代理"],[65,"刑事证据与证明"],[82,"强制措施"],[99,"附带民事诉讼"],[105,"期间、送达"]]],["第三编 办案流程",[[111,"立案"],[116,"侦查"],[133,"起诉"],[143,"刑事审判概述"],[152,"第一审程序"],[182,"第二审程序"],[194,"死刑复核程序"],[199,"审判监督程序"],[207,"执行"]]],["第四编 特别程序",[[221,"未成年人刑事案件诉讼程序"],[231,"当事人和解的公诉案件诉讼程序"],[235,"缺席审判程序"],[240,"犯罪嫌疑人、被告人逃匿、死亡案件违法所得的没收程序"],[243,"依法不负刑事责任的精神病人的强制医疗程序"]]],["附录",[[249,"监察法参考知识点"]]]];
@@ -123,11 +124,11 @@ function sizePaper(c,w,h){let st=$("stage");c.style.width=w+"px";c.style.height=
 function restoreAnchor(a){let st=$("stage"),c=st.querySelector("canvas");if(!a||!c||a.page!==Number(c.dataset.page))return;let r=c.getBoundingClientRect();st.scrollLeft+=r.left+a.u*r.width-a.x;st.scrollTop+=r.top+a.v*r.height-a.y}
 function applyZoom(z,a=centerAnchor()){finishPageTurn();zoom=clamp(z,.5,4);let c=$("stage").querySelector("canvas");if(c&&Number(c.dataset.page)===page){c.classList.add("live");sizePaper(c,Number(c.dataset.fitW)*zoom,Number(c.dataset.fitH)*zoom);restoreAnchor(a)}viewAnchor=a}
 function zoomTo(z){applyZoom(z);render()}
-// V0.10: the current HD canvas remains the layout owner throughout a drag.
+// The current HD canvas remains the layout owner throughout a drag.
 // Only the adjacent page plus the visible sheet are needed for a turn.
 const motion = matchMedia("(prefers-reduced-motion:reduce)");
 const neighbors = new Map();
-let pageTurn=null, warmTimer=0, warmDirection=1, queuedTurns=0, film=null, reel=null;
+let pageTurn=null, warmTimer=0, warmDirection=1, queuedTurns=[], film=null, reel=null;
 
 function dropNeighbor(p) {
   const entry=neighbors.get(p);
@@ -141,7 +142,7 @@ function dropNeighbor(p) {
 function pruneNeighbors(all=false) {
   clearTimeout(warmTimer);
   for(const [p,entry] of neighbors) {
-    if(all || Math.abs(p-page)!==1 || entry.vol!==record(p) ||
+    if(all || (p===page || Math.abs(p-page)>3) || entry.vol!==record(p) ||
        entry.width!==st.clientWidth || entry.dpr!==devicePixelRatio)dropNeighbor(p);
   }
 }
@@ -198,13 +199,14 @@ function warmNeighbors() {
   // Serialize previews. Never sweep the book or hold all PDF bitmaps.
   const token=serial;
   warmTimer=setTimeout(async()=>{
-    for(const p of [page+warmDirection,page-warmDirection]) {
+    for(const offset of [warmDirection,-warmDirection,2*warmDirection,3*warmDirection]) {
+      const p=page+offset;
       if(token!==serial || document.hidden || pageTurn || zoom!==1)return;
       if(record(p)?.start===activeSlot && activeDoc) {
         try{await neighbor(p)}catch{/* a direct request can retry */}
       }
     }
-  },100);
+  },35);
 }
 function swapPaper(stage,prior,c,anchor) {
   prior?.remove();
@@ -271,18 +273,20 @@ function unmountTurn(t) {
   film.width=film.height=1;
 }
 function finishPageTurn() {
-  queuedTurns=0;
+  queuedTurns.length=0;
+  if(gesture?.kind==="single" && gesture.lock==="page") gesture.lock="stopped";
   const t=pageTurn;
   if(!t)return;
   pageTurn=null;
   unmountTurn(t);
 }
+function waitingDrag() {
+  return gesture?.kind==="single" && gesture.lock==="page" && !gesture.turn;
+}
 function completeTurn(t,commit) {
   if(pageTurn!==t)return;
   pageTurn=null;
   unmountTurn(t);
-  const pending=queuedTurns;
-  queuedTurns=0;
   if(commit) {
     neighbors.delete(t.target);
     warmDirection=t.dir;
@@ -292,15 +296,47 @@ function completeTurn(t,commit) {
     sizePaper(t.next,Number(t.next.dataset.fitW),Number(t.next.dataset.fitH));
     swapPaper(st,t.prior,t.next,null);
     refresh();
-    if(!pending && (t.next.dataset.detail!=="full" || activeSlot!==record(page)?.start))render();
-  }else if(!pending && t.prior.dataset.detail==="preview")render();
-  else warmNeighbors();
-  if(pending) {
-    const step=Math.sign(pending);
-    turnBy(step);
-    if(pageTurn)queuedTurns=pending-step;
-    else if(Math.abs(pending)>1)go(page+pending-step);
   }
+  if(pumpTurns() || claimWaitingDrag() || waitingDrag())return;
+  const visible=commit?t.next:t.prior;
+  if(visible.dataset.detail==="preview" || (commit && activeSlot!==record(page)?.start))render();
+  else warmNeighbors();
+}
+function claimWaitingDrag() {
+  if(pageTurn || !waitingDrag())return false;
+  const g=gesture;
+  g.turn=startTurn(g.dir,g.origin);
+  if(!g.turn)return false;
+  dragSheet(g,g.lastX,g.lastY);
+  return true;
+}
+function enqueueTurn(dir,origin,speed=0,rapid=false) {
+  const target=(pageTurn?.goal===1?pageTurn.target:page)
+    +queuedTurns.reduce((sum,t)=>sum+t.dir,0)+dir;
+  if(target<1 || target>total)return;
+  if(!pageTurn && !queuedTurns.length && (!record(target) || motion.matches)) {
+    go(target);
+    return;
+  }
+  queuedTurns.push({dir,origin,speed,rapid:rapid||!!pageTurn});
+  if(pageTurn)accelerate(pageTurn);
+  else pumpTurns();
+}
+function pumpTurns() {
+  if(pageTurn || !queuedTurns.length)return false;
+  const q=queuedTurns.shift();
+  const t=startTurn(q.dir,q.origin);
+  if(!t) {
+    if(page+q.dir>=1 && page+q.dir<=total)go(page+q.dir);
+    return false;
+  }
+  settle(t,true,q.speed,true,q.rapid||queuedTurns.length>0);
+  return true;
+}
+function accelerate(t) {
+  if(!t.release || t.release.rapid)return;
+  const r=t.release;
+  settle(t,r.commit,r.velocity,r.automatic,true);
 }
 function drawTurn(t) {
   if(t!==pageTurn || !t.mounted)return;
@@ -315,10 +351,10 @@ function requestDraw(t) {
   if(!t.mounted || t.frame)return;
   t.frame=requestAnimationFrame(()=>{t.frame=0;drawTurn(t)});
 }
-function settle(t,commit,velocity=0,automatic=false) {
+function settle(t,commit,velocity=0,automatic=false,rapid=false) {
   if(t!==pageTurn)return;
   t.goal=commit?1:0;
-  t.release={commit,velocity,automatic};
+  t.release={commit,velocity,automatic,rapid};
   if(t.simple){completeTurn(t,commit);return}
   if(!t.mounted) {
     if(!commit)finishPageTurn();
@@ -326,7 +362,7 @@ function settle(t,commit,velocity=0,automatic=false) {
   }
   cancelAnimationFrame(t.frame);
   const start=t.p,dy=t.lift,distance=t.goal-start;
-  const duration=automatic?555:clamp(145+Math.abs(distance)*340-Math.abs(velocity)*42,130,460);
+  const duration=settleDuration({remaining:Math.abs(distance),velocity,automatic,rapid,backlog:queuedTurns.length});
   const slope=clamp(velocity*duration/(2*t.box.w*(distance||1)),0,2.5);
   let startTime;
   function frame(now) {
@@ -337,7 +373,7 @@ function settle(t,commit,velocity=0,automatic=false) {
     // zero velocity at landing. Reverse from presentation, never replay.
     const a=u*u*(3-2*u)+slope*u*(1-u)*(1-u);
     t.p=start+distance*a;
-    t.lift=automatic?-.14*Math.sin(Math.PI*t.p):dy*(1-a);
+    t.lift=dy*(1-a)-(automatic?.12*Math.sin(Math.PI*a):0);
     if(u>=1){completeTurn(t,commit);return}
     drawTurn(t);
     if(t===pageTurn)t.frame=requestAnimationFrame(frame);
@@ -366,7 +402,9 @@ function startTurn(dir,origin,box) {
           // before release; the actual decoded target is already in hand.
           t.simple=true;
         }
-        if(t.release)settle(t,t.release.commit,t.release.velocity,t.release.automatic);
+        if(t.release)settle(t,t.release.commit,t.release.velocity,t.release.automatic,t.release.rapid);
+        const ahead=target+dir;
+        if(record(ahead)?.start===activeSlot && activeDoc)neighbor(ahead).catch(()=>{});
         return;
       }catch {
         if(pageTurn!==t)return;
@@ -382,21 +420,8 @@ function startTurn(dir,origin,box) {
   return t;
 }
 function turnBy(dir) {
-  if(pageTurn) {
-    const t=pageTurn;
-    if(t.goal===null)return;
-    if(!queuedTurns && t.dir!==dir && t.goal===1)settle(t,false);
-    else if(!queuedTurns && t.dir===dir && t.goal===0)settle(t,true);
-    else {
-      const base=t.goal===1?t.target:page;
-      queuedTurns=clamp(queuedTurns+dir,1-base,total-base);
-    }
-    return;
-  }
-  if(page+dir<1 || page+dir>total)return;
-  const t=startTurn(dir,.965);
-  if(t)settle(t,true,0,true);
-  else go(page+dir);
+  if(pageTurn?.goal===null)return;
+  enqueueTurn(dir,.965);
 }
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden){finishPageTurn();pruneNeighbors(true)}
@@ -439,10 +464,18 @@ st.addEventListener("pointerdown",e=>{
   const origin=box?clamp((e.clientY-y0)/Math.max(1,y1-y0),0,1):.5;
   const corner=(origin<=.21 || origin>=.79);
   const edge=!corner && e.clientX<22?"left":!corner && e.clientX>innerWidth-22?"right":null;
-  const now=performance.now();
+  const now=e.timeStamp;
   gesture={kind:"single",x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,
     time:now,samples:[[now,e.clientX]],moved:false,corner,edge,origin,box,lock:""};
 });
+function dragSheet(g,x,y) {
+  const t=g.turn;
+  if(!t || t!==pageTurn)return;
+  const inward=(g.x-x)*g.dir;
+  t.lift=clamp((y-g.y)/t.box.h,-.8,.8);
+  t.p=dragProgress(t.box.w,t.box.h,inward,t.lift,g.origin,g.dir);
+  requestDraw(t);
+}
 function pull(g,x,y,now) {
   const dx=x-g.x,dy=y-g.y;
   if(!g.moved && Math.hypot(dx,dy)>7)g.moved=true;
@@ -454,29 +487,15 @@ function pull(g,x,y,now) {
     else {
       g.lock="page";
       g.dir=dx<0?1:-1;
-      if(pageTurn?.mounted && pageTurn.goal!==null) {
-        // Catch a settling sheet at its actual angle, not at a fresh corner.
-        const t=pageTurn;
-        if(t.dir===g.dir && t.goal===1)g.lock="queue";
-        else {
-          cancelAnimationFrame(t.frame);t.frame=0;t.goal=null;t.release=null;
-          queuedTurns=0;
-          g.turn=t;g.dir=t.dir;g.p0=t.p;g.lift0=t.lift;
-        }
-      } else if(!pageTurn)g.turn=startTurn(g.dir,g.origin,g.box);
-      else g.lock="queue";
+      if(!pageTurn && !queuedTurns.length)g.turn=startTurn(g.dir,g.origin,g.box);
+      else if(pageTurn)accelerate(pageTurn);
     }
   }
   if(g.lock==="pan") {
     st.scrollLeft-=x-g.lastX;st.scrollTop-=y-g.lastY;
-  } else if(g.lock==="page" && g.turn && g.turn===pageTurn) {
-    const t=g.turn;
-    t.p=clamp((g.p0||0)-dx*g.dir/(2*t.box.w),0,.99);
-    t.lift=clamp((g.lift0||0)+dy/t.box.h,-.8,.8);
-    requestDraw(t);
-  }
+  } else if(g.lock==="page")dragSheet(g,x,y);
   g.samples.push([now,x]);
-  while(g.samples.length>2 && g.samples[0][0]<now-92)g.samples.shift();
+  while(g.samples.length>2 && g.samples[0][0]<now-80)g.samples.shift();
   g.lastX=x;g.lastY=y;
 }
 st.addEventListener("pointermove",e=>{
@@ -492,7 +511,7 @@ st.addEventListener("pointermove",e=>{
     gesture.last=p;
     return;
   }
-  if(gesture.kind==="single")pull(gesture,e.clientX,e.clientY,performance.now());
+  if(gesture.kind==="single")pull(gesture,e.clientX,e.clientY,e.timeStamp);
 });
 function endPointer(e,cancel=false) {
   if(!pointers.delete(e.pointerId) || !gesture)return;
@@ -506,21 +525,21 @@ function endPointer(e,cancel=false) {
   const g=gesture;
   gesture=null;
   if(cancel){if(g.turn)settle(g.turn,false);return}
-  const now=performance.now(),dx=e.clientX-g.x,dy=e.clientY-g.y;
+  const now=e.timeStamp,dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(!g.moved && Math.hypot(dx,dy)<10 && now-g.time<420) {
-    if(st.querySelector("canvas.paper"))toggleImmersive();
+    if(!pageTurn && !queuedTurns.length && st.querySelector("canvas.paper"))toggleImmersive();
     return;
   }
   pull(g,e.clientX,e.clientY,now);
   if(g.lock==="panel" && Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5)showPanel(g.edge);
-  if(g.lock!=="page" && g.lock!=="queue")return;
+  if(g.lock!=="page")return;
   const t=g.turn;
   const [time,x]=g.samples[0];
   const speed=now-time>130?0:(x-e.clientX)*g.dir/Math.max(12,now-time);
-  const distance=t ? 2*t.p:-dx*g.dir/(g.box?.w||st.clientWidth);
-  const commit=(distance>.53 && speed>-.42) || (distance>.095 && speed>.48);
-  if(t)settle(t,commit,speed);
-  else if(commit)turnBy(g.dir);
+  const inward=(g.x-e.clientX)*g.dir;
+  const commit=willTurn(inward,t?.box.w||g.box?.w||st.clientWidth,speed);
+  if(t && t===pageTurn)settle(t,commit,speed,false,commit && speed>1.25);
+  else if(!t && commit)enqueueTurn(g.dir,g.origin,speed,true);
 }
 
 
