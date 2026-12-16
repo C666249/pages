@@ -138,5 +138,12 @@
     "category": "实验展示",
     "entry": "stream-test.html",
     "legacy": true
+  },
+  {
+    "path": "lunaxy-music",
+    "name": "Lunaxy Music · Android 播放器",
+    "category": "交互作品",
+    "entry": "lunaxy-music/",
+    "legacy": false
   }
 ]
