@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 22 个项目、65 个 HTML 页面（含历史版本及子页）。
+共 22 个项目、66 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@
 - [刑诉 · 原书阅读器 · criminal-reader/](https://c666249.github.io/pages/criminal-reader/)
 - [刑诉 · 原书阅读器 · criminal-reader/v0.1/](https://c666249.github.io/pages/criminal-reader/v0.1/)
 - [刑诉 · 原书阅读器 · criminal-reader/v0.10/](https://c666249.github.io/pages/criminal-reader/v0.10/)
+- [刑诉 · 原书阅读器 V0.11 · criminal-reader/v0.11/](https://c666249.github.io/pages/criminal-reader/v0.11/)
 - [刑诉 · 原书阅读器 · criminal-reader/v0.2/](https://c666249.github.io/pages/criminal-reader/v0.2/)
 - [刑诉 · 原书阅读器 · criminal-reader/v0.3/](https://c666249.github.io/pages/criminal-reader/v0.3/)
 - [刑诉 · 原书阅读器 · criminal-reader/v0.4/](https://c666249.github.io/pages/criminal-reader/v0.4/)
