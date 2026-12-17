@@ -88,7 +88,15 @@ function closePanels(){for(let id of ["left","right","shade"])$(id).classList.re
 function showPanel(id){finishPageTurn();if($(id).classList.contains("open")){closePanels();return}setImmersive(false);closePanels();$(id).classList.add("open");$("shade").classList.add("open");document.body.classList.add("panel-"+id);$(id==="left"?"tocBtn":"mapBtn").setAttribute("aria-expanded","true")}
 function setImmersive(on){if(on)closePanels();document.body.classList.toggle("immersive",on);for(let n of [document.querySelector("header"),document.querySelector(".strip"),document.querySelector(".controls")]){n.inert=on;n.setAttribute("aria-hidden",String(on))}}
 function toggleImmersive(){setImmersive(!document.body.classList.contains("immersive"))}
-function go(p){if(!Number.isFinite(Number(p)))return;finishPageTurn();let old=page;page=Math.min(total,Math.max(1,Math.trunc(Number(p))));if(old!==page){zoom=1;viewAnchor=null;}$("stage").style.setProperty("--dir",page>=old?"10px":"-10px");if(db)put("state","page",page).catch(()=>{});closePanels();refresh();render()}
+// A question opens a temporary reader session; only standalone navigation updates its resume page.
+function openedFromQuiz(){
+  try{
+    return !!window.frameElement?.closest("#quiz-textbook-overlay")&&parent.location.pathname==="/study-hub/";
+  }catch{return false;}
+}
+const quizReaderSession=openedFromQuiz();
+function saveResumePage(){if(db&&!quizReaderSession)put("state","page",page).catch(()=>{});}
+function go(p){if(!Number.isFinite(Number(p)))return;finishPageTurn();let old=page;page=Math.min(total,Math.max(1,Math.trunc(Number(p))));if(old!==page){zoom=1;viewAnchor=null;}$("stage").style.setProperty("--dir",page>=old?"10px":"-10px");saveResumePage();closePanels();refresh();render()}
 function refresh(){let t=currentTopic();$("chapter").textContent=t?t.part+" / "+t.t:"封面 · 前置页";$("source").textContent=page>=7?"书页 "+(page-6)+" · PDF "+page:"PDF "+page;$("pageNo").value=page;$("progress").style.width=page/total*100+"%";$("prev").disabled=page===1;$("next").disabled=page===total;$("bookmark").setAttribute("aria-pressed",String(marks.includes(page)));$("bookmark").title=marks.includes(page)?"取消收藏":"收藏";$("bookmark").setAttribute("aria-label",$("bookmark").title);toc();map();library()}
 function link(label,p,cls){let b=el("button",label,cls);b.onclick=()=>go(p);return b}
 const expanded=new Map();let cascadeId=0;
@@ -292,7 +300,7 @@ function completeTurn(t,commit) {
     warmDirection=t.dir;
     page=t.target;
     zoom=1;viewAnchor=null;
-    if(db)put("state","page",page).catch(()=>{});
+    saveResumePage();
     sizePaper(t.next,Number(t.next.dataset.fitW),Number(t.next.dataset.fitH));
     swapPaper(st,t.prior,t.next,null);
     refresh();
@@ -620,7 +628,7 @@ if(history.state?.criminalReaderAi)history.replaceState({...history.state,crimin
 
 try{db=await openDB();vols=(await all("vols")).sort((a,b)=>a.start-b.start);marks=await get("state","marks")||[];page=await get("state","page")||9;for(let {p,t} of await all("index"))textIndex[p]=t;if(Object.keys(textIndex).length)$("indexStatus").textContent="文字层索引覆盖 "+Object.keys(textIndex).length+" 页；纯图片页尚未全文识别。"}catch(e){say("本地保存不可用："+e.message)}if(vols.some(v=>v.count===260))$("indexStatus").textContent="整本已导入；当前使用目录和已有考点索引，纯图片页尚未全文识别。";const requested=Number(new URLSearchParams(location.search).get("page"));if(Number.isInteger(requested)&&requested>=1&&requested<=260)page=requested;if(history.state?.criminalMap)history.replaceState({...history.state,criminalMap:false},"");refresh();render();loadKnowledge().then(map).catch(()=>{$("map").replaceChildren(el("p","知图目录暂时无法加载，请刷新网页。","muted"))});
 // The regular reader does not load the quiz-only UI or scan PDF text for highlights.
-if(window.frameElement?.dataset?.studyhubTextbook){
+if(quizReaderSession&&window.frameElement?.dataset?.studyhubTextbook){
   import("./quiz-context-v1.js").then(({lessonContext,mountQuizReader})=>{
     const context=lessonContext();
     if(!context)return;
