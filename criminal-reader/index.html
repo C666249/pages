@@ -380,8 +380,8 @@ function settle(t,commit,velocity=0,automatic=false,rapid=false) {
   }
   t.frame=requestAnimationFrame(frame);
 }
-function startTurn(dir,origin,box) {
-  const prior=st.querySelector("canvas.paper"), target=page+dir;
+function startTurn(dir,origin,box,target=page+dir) {
+  const prior=st.querySelector("canvas.paper");
   if(!prior || Number(prior.dataset.page)!==page || !record(target) || motion.matches)return null;
   box??=visiblePaper(prior);
   if(box.w<2 || box.h<2)return null;
@@ -619,4 +619,25 @@ window.addEventListener("popstate",()=>{
 if(history.state?.criminalReaderAi)history.replaceState({...history.state,criminalReaderAi:false},"");
 
 try{db=await openDB();vols=(await all("vols")).sort((a,b)=>a.start-b.start);marks=await get("state","marks")||[];page=await get("state","page")||9;for(let {p,t} of await all("index"))textIndex[p]=t;if(Object.keys(textIndex).length)$("indexStatus").textContent="文字层索引覆盖 "+Object.keys(textIndex).length+" 页；纯图片页尚未全文识别。"}catch(e){say("本地保存不可用："+e.message)}if(vols.some(v=>v.count===260))$("indexStatus").textContent="整本已导入；当前使用目录和已有考点索引，纯图片页尚未全文识别。";const requested=Number(new URLSearchParams(location.search).get("page"));if(Number.isInteger(requested)&&requested>=1&&requested<=260)page=requested;if(history.state?.criminalMap)history.replaceState({...history.state,criminalMap:false},"");refresh();render();loadKnowledge().then(map).catch(()=>{$("map").replaceChildren(el("p","知图目录暂时无法加载，请刷新网页。","muted"))});
+// The regular reader does not load the quiz-only UI or scan PDF text for highlights.
+if(window.frameElement?.dataset?.studyhubTextbook){
+  import("./quiz-context-v1.js").then(({lessonContext,mountQuizReader})=>{
+    const context=lessonContext();
+    if(!context)return;
+    mountQuizReader({context,stage:st,current:()=>page,motion,
+      open(target){
+        if(target===page)return;
+        finishPageTurn();
+        const direction=Math.sign(target-page);
+        const t=startTurn(direction,direction>0?.955:.945,undefined,target);
+        if(t)settle(t,true,0,true,true);else go(target);
+      },
+      async textPage(p){
+        if(page!==p||!activeDoc||record(p)?.start!==activeSlot)return null;
+        return activeDoc.getPage(p-activeSlot+1);
+      }
+    });
+  }).catch(()=>{});
+}
+
 </script></body></html>
