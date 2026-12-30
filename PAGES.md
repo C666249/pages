@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 23 个项目、67 个 HTML 页面（含历史版本及子页）。
+共 24 个项目、69 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@
 | SPSS 27 上机复习｜实机图解合集 | 其他网页 | [打开](https://c666249.github.io/pages/spss-review/) | — | [源码](https://github.com/C666249/pages/tree/main/spss-review) |
 | 流式渲染测试 | 实验展示 | [打开](https://c666249.github.io/pages/stream-test.html) | [旧链接](https://c666249.github.io/study-hub/stream-test.html) | [源码](https://github.com/C666249/pages/tree/main/stream-test.html) |
 | 研习录 · 期末知识馆 | 学习工具 | [打开](https://c666249.github.io/pages/study-atelier/) | [旧链接](https://c666249.github.io/study-hub/study-atelier/) | [源码](https://github.com/C666249/pages/tree/main/study-atelier) |
+| Study Reader · 学阅 | 其他网页 | [打开](https://c666249.github.io/pages/study-reader/) | — | [源码](https://github.com/C666249/pages/tree/main/study-reader) |
 | 全楼都知道 | 剧本工作台 | [打开](https://c666249.github.io/pages/whole-building/) | [旧链接](https://c666249.github.io/study-hub/whole-building/) | [源码](https://github.com/C666249/pages/tree/main/whole-building) |
 | 再转一圈 | 剧本工作台 | [打开](https://c666249.github.io/pages/zai-zhuan-yi-quan/) | [旧链接](https://c666249.github.io/study-hub/zai-zhuan-yi-quan/) | [源码](https://github.com/C666249/pages/tree/main/zai-zhuan-yi-quan) |
 
@@ -138,6 +139,10 @@
 
 ### 研习录 · 期末知识馆
 - [研习录 · 期末知识馆 · study-atelier/](https://c666249.github.io/pages/study-atelier/) · [旧址](https://c666249.github.io/study-hub/study-atelier/)
+
+### Study Reader · 学阅
+- [Study Reader · 学阅 · study-reader/](https://c666249.github.io/pages/study-reader/)
+- [Study Reader · 学阅 · study-reader/read.html](https://c666249.github.io/pages/study-reader/read.html)
 
 ### 全楼都知道
 - [全楼都知道 · 剧本 · whole-building/](https://c666249.github.io/pages/whole-building/) · [旧址](https://c666249.github.io/study-hub/whole-building/)

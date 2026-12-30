@@ -514,6 +514,25 @@
     ]
   },
   {
+    "path": "study-reader",
+    "name": "Study Reader · 学阅",
+    "category": "其他网页",
+    "entry": "study-reader/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "study-reader/",
+        "title": "Study Reader · 学阅",
+        "source": "study-reader/index.html"
+      },
+      {
+        "path": "study-reader/read.html",
+        "title": "Study Reader · 学阅",
+        "source": "study-reader/read.html"
+      }
+    ]
+  },
+  {
     "path": "whole-building",
     "name": "全楼都知道",
     "category": "剧本工作台",
