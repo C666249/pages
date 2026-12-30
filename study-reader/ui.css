@@ -40,11 +40,13 @@ html.sr-keyboard-nav :is(button,a,summary,[role="button"],[role="tab"],[role="op
 
 /* V0.15 | The two reading directions are separate presentation mechanisms.
    Vertical reads use native scroll, lightweight page shells and bounded raster windows. */
-#readMode{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:3px;min-height:28px;padding:3px 8px;border-radius:12px;background:linear-gradient(145deg,#fff,#e2eee7);box-shadow:0 2px 6px #315e4820,inset 0 1px 1px #fff;color:#276e60;font-size:11px;font-weight:650;transition:transform .22s cubic-bezier(.22,1.28,.36,1),background .2s}
-#readMode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* V0.17 | Icon-only mode control adopts the existing header geometry. */
+header #readMode{color:#315950;flex:none}
+header #readMode[hidden]{display:none!important}
+header #readMode svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 #readMode .sr-mode-vertical,#readMode[aria-pressed=true] .sr-mode-horizontal{display:none}
 #readMode[aria-pressed=true] .sr-mode-vertical{display:inline}
-#readMode:active{transform:scale(.94)}#chapter{flex:1}
+#chapter{flex:1}
 .sr-cont-stage{position:absolute;inset:102px 0 56px;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto;touch-action:pan-x pan-y;scrollbar-width:none;background:#e9eeeb;padding-top:8px;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
 .sr-cont-stage::-webkit-scrollbar{display:none}
 body.immersive .sr-cont-stage{inset:0;padding-top:0}
