@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as d:
    pg.evaluate('''async()=>{const db=await new Promise((ok,no)=>{let r=indexedDB.open('criminal-reader-v1',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});await new Promise((ok,no)=>{const t=db.transaction('state','readwrite');t.objectStore('state').put(37,'page');t.objectStore('state').put([37],'marks');t.oncomplete=ok;t.onerror=no});db.close()}''')
    pg.locator('.book').filter(has_text='刑事诉讼法专题讲座').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===37');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');assert pg.evaluate("document.querySelector('#tocBtn').getBoundingClientRect().left>=0 && document.querySelector('#bookmark').getBoundingClientRect().right<=innerWidth+1");pg.locator('#homeBtn').click();pg.wait_for_selector('.book');
    pg.get_by_role('tab',name='公共关系',exact=True).click();assert pg.locator('.book').count()==1
-   pg.locator('.book').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===1');assert pg.locator('#bookPageTotal').inner_text()=='/ 19';pg.locator('#tocBtn').click();pg.get_by_role('button',name='危机公共关系',exact=True).click();pg.get_by_role('button',name='23. 涉警危机公关分类与应对',exact=False).click();pg.wait_for_function('window.readerTools?.getCurrentPage()===15');pg.locator('#homeBtn').click();pg.wait_for_selector('.book')
+   pg.locator('.book').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===1');assert pg.locator('#bookPageTotal').inner_text()=='/ 19';pg.locator('#tocBtn').click();pg.get_by_role('button',name='危机公共关系',exact=True).click();pg.get_by_role('button',name='23. 涉警危机公关分类与应对',exact=False).click();pg.wait_for_function('window.readerTools?.getCurrentPage()===15');expect(pg.locator('#source')).to_have_text('PDF 15');expect(pg.locator('#chapter')).to_have_text('23. 涉警危机公关分类与应对');assert pg.evaluate("""()=>{const h=document.querySelector('header'),s=document.querySelector('#bookSubtitle'),c=document.querySelector('#chapter'),p=document.querySelector('#source');return !document.querySelector('.strip') && h.contains(c) && h.contains(p) && c.parentElement===s && p.parentElement===s && p.getBoundingClientRect().width>25 && h.getBoundingClientRect().height<=61}""");pg.locator('#homeBtn').click();pg.wait_for_selector('.book')
    pg.locator('#add').click();pg.locator('.sr-trigger').click();pg.get_by_role('option',name='新增科目',exact=True).click();pg.locator('#custom').fill('测试科目')
    with pg.expect_file_chooser() as fc:
     pg.locator('#pickFile').click()
@@ -77,6 +77,7 @@ with tempfile.TemporaryDirectory() as d:
    pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical'");expect(pg.locator('#stage')).to_be_hidden();pg.wait_for_selector('.sr-cont-page[data-page="2"] canvas')
    assert pg.evaluate("""()=>{const b=document.querySelector('#readMode');return b.textContent.trim()==='' && b.getAttribute('aria-pressed')==='true' && b.getAttribute('aria-label')==='切换为横向翻页' && getComputedStyle(b.querySelector('.sr-mode-horizontal')).display==='none' && getComputedStyle(b.querySelector('.sr-mode-vertical')).display!=='none'}""")
    assert pg.evaluate("window.readerTools.getCurrentPage()===2 && getComputedStyle(document.querySelector('#continuousStage')).touchAction.includes('pan-y')")
+   assert pg.evaluate("""()=>{const h=document.querySelector('header').getBoundingClientRect(),stage=document.querySelector('#continuousStage').getBoundingClientRect();return Math.abs(stage.top-h.bottom)<=2 && document.querySelector('#source').textContent==='PDF 2'}""")
    pg.locator('#fit').click()
    # Native touch through CDP on phones; mouse wheel on desktop.
    v=pg.locator('#continuousStage');box=v.bounding_box();start=v.evaluate('e=>e.scrollTop')
@@ -91,6 +92,7 @@ with tempfile.TemporaryDirectory() as d:
    pg.wait_for_function('(start)=>document.querySelector("#continuousStage").scrollTop>start+30',arg=start)
    pg.evaluate("""document.querySelector('#continuousStage').scrollTop=document.querySelector('.sr-cont-page[data-page="3"]').offsetTop""")
    pg.wait_for_function("window.readerTools.getCurrentPage()===3")
+   expect(pg.locator('#source')).to_have_text('PDF 3')
    pg.wait_for_selector('.sr-cont-page[data-page="3"] canvas')
    pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='horizontal' && window.readerTools.getCurrentPage()===3");pg.wait_for_selector('canvas.paper[data-page="3"]')
    pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical'");pg.wait_for_selector('.sr-cont-page[data-page="3"] canvas')
