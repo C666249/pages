@@ -109,6 +109,18 @@ with tempfile.TemporaryDirectory() as d:
    if size==1280:
     img=Image.new('RGB',(1400,700),'white');draw=ImageDraw.Draw(img);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',90);draw.text((60,200),'ORCHID SCAN TEST',font=font,fill='black');im=pathlib.Path(d)/'scan.png';img.save(im);scan=pathlib.Path(d)/'scan.pdf';c=canvas.Canvas(str(scan));c.drawImage(str(im),30,400,width=530,height=265);c.showPage();c.save()
     cx=b.new_context(viewport={'width':390,'height':800},reduced_motion='reduce');pp=cx.new_page();pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(scan));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000);pp.locator('#mapBtn').click();pp.locator('#ocrBtn').wait_for(state='visible',timeout=90000);pp.locator('#ocrBtn').click();pp.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 1 页') || document.querySelector('#indexStatus').textContent.includes('OCR 停止')",timeout=180000);status=pp.locator('#indexStatus').inner_text();assert '已识别 1 页' in status,status;pp.locator('#query').fill('ORCHID');pp.locator('#searchBtn').click();assert pp.locator('#results .result').count()==1;pp.locator('#results .result').click();pp.wait_for_selector('.sr-search-highlight i',timeout=10000);assert pp.evaluate("document.querySelector('.sr-search-highlight i').getBoundingClientRect().width>2");print('PASS scanned image OCR, exact page result, and word-coordinate highlight');cx.close()
+  # Real high-density browser context: both view modes settle at native density, not a 2x preview.
+  cx=b.new_context(viewport={'width':390,'height':800},device_scale_factor=3.2,has_touch=True,is_mobile=True);pp=cx.new_page()
+  pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(f));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000)
+  hd="""()=>{const c=document.querySelector('canvas.paper');return c&&c.width/c.getBoundingClientRect().width>=devicePixelRatio-.04}"""
+  vd="""()=>{const p=window.readerTools.getCurrentPage(),c=document.querySelector('.sr-cont-page[data-page="'+p+'"] canvas');return c&&c.width/c.getBoundingClientRect().width>=devicePixelRatio-.04}"""
+  pp.wait_for_function(hd);print('Native horizontal ratio',pp.locator('canvas.paper').evaluate('c=>c.width/c.getBoundingClientRect().width'))
+  pp.locator('#next').click();pp.wait_for_function('window.readerTools.getCurrentPage()===2');pp.wait_for_function(hd)
+  pp.locator('#readMode').click();pp.wait_for_function(vd);print('Native vertical ratio',pp.locator('.sr-cont-page[data-page="2"] canvas').evaluate('c=>c.width/c.getBoundingClientRect().width'))
+  pp.locator('#plus').click();pp.wait_for_function(vd)
+  pp.evaluate('window.readerTools.goToPage(3)');pp.wait_for_function('window.readerTools.getCurrentPage()===3');pp.wait_for_function(vd)
+  pp.locator('#readMode').click();pp.wait_for_function(hd)
+  assert not pp.locator('.sr-cont-canvas').count();print('PASS high density 3.2 DPR, preview-to-HD after turn, vertical promotion, zoom and mode switches');cx.close()
   # 60-page synthetic book: far jumps and rapid direction reversal must not rasterize the whole book.
   large=pathlib.Path(d)/'large.pdf';c=canvas.Canvas(str(large))
   for i in range(1,61):

@@ -1,10 +1,10 @@
 import {pdfMatches,ocrMatches} from './highlight.js?v=014';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const GAP=10,MAX_PAGES=7,PIXELS=4200000;
+const GAP=10,MAX_PAGES=7,SHARP_PIXELS=8000000,SHARP_TOTAL=18000000,PREVIEW_PIXELS=1700000,RESIDENT_LIMIT=27000000,MAX_EDGE=8192;
 export class ContinuousReader {
  constructor(stage,{total,record,openPdf,onPage,onAnchor,onNotice,onTap,ocrGeometry}){
   Object.assign(this,{stage,total,record,openPdf,onPage,onAnchor,onNotice,onTap,ocrGeometry});
-  this.rows=[];this.generation=0;this.running=false;this.enabled=false;this.zoom=1;this.want=[];this.doc=null;this.docVolume=null;this.frame=0;
+  this.rows=[];this.generation=0;this.running=false;this.enabled=false;this.zoom=1;this.want=[];this.sharp=new Set();this.doc=null;this.docVolume=null;this.frame=0;
   stage.addEventListener('scroll',()=>this.schedule(),{passive:true});
   // Let Chromium perform true inertial scrolling. A short stationary tap alone toggles chrome.
   let tap=null;
@@ -82,10 +82,34 @@ export class ContinuousReader {
   const top=this.stage.scrollTop,bottom=top+this.stage.clientHeight,lo=+this.at(top).node.dataset.page,hi=+this.at(bottom).node.dataset.page;
   const wanted=[p,...Array.from({length:hi-lo+1},(_,i)=>lo+i),lo-1,hi+1,lo-2,hi+2].filter(n=>n>=1&&n<=this.total);
   this.want=[...new Set(wanted)].slice(0,MAX_PAGES);
+  this.sharp=new Set(this.want.filter(n=>n===p||(n>=lo&&n<=hi)));
   for(const r of this.rows)if(r.canvas&&!this.want.includes(+r.node.dataset.page)){r.canvas.remove();r.canvas.width=r.canvas.height=1;r.canvas=null;r.stamp=0;r.msg.hidden=false}
   if(this.highlight&&!this.highlight.done&&!this.want.includes(this.highlight.p))this.clearHighlight();
   if(this.painting&&!this.want.includes(this.painting.p))this.painting.task?.cancel();
+  // Keep decoded, already crisp pages as long as the bounded window has room.
+  this.trimRasterBudget();
   this.pump();
+ }
+ targetWidth(p,r){
+  const width=r.node.offsetWidth,sharp=this.sharp.has(p);
+  const limit=sharp?Math.min(SHARP_PIXELS,SHARP_TOTAL/Math.max(1,this.sharp.size)):PREVIEW_PIXELS;
+  const dpr=sharp?Math.max(1,devicePixelRatio||1):Math.min(2.0,Math.max(1,devicePixelRatio||1));
+  return Math.min(width*dpr,Math.sqrt(limit/Math.max(.01,r.ratio)),MAX_EDGE/Math.max(1,r.ratio));
+ }
+ needsRaster(p){
+  const r=this.rows[p-1];if(!r?.volume||r.failed)return false;
+  return !r.canvas||Math.abs(r.stamp-r.node.offsetWidth)>2||r.canvas.width+3<this.targetWidth(p,r);
+ }
+ trimRasterBudget(){
+  let resident=this.rows.reduce((sum,r)=>sum+(r.canvas?r.canvas.width*r.canvas.height:0),0);
+  if(resident<=RESIDENT_LIMIT)return;
+  // Only evict offscreen high-resolution rasters; their dimensions and scroll anchor stay.
+  const far=this.want.filter(p=>!this.sharp.has(p)).reverse();
+  for(const p of far){
+   const r=this.rows[p-1],c=r?.canvas;
+   if(c&&c.width*c.height>PREVIEW_PIXELS+10000){resident-=c.width*c.height;c.remove();c.width=c.height=1;r.canvas=null;r.stamp=0;r.msg.hidden=false}
+   if(resident<=RESIDENT_LIMIT)break;
+  }
  }
  async getDoc(volume,gen){
   if(this.doc&&this.docVolume===volume)return this.doc;
@@ -100,7 +124,7 @@ export class ContinuousReader {
   this.running=true;const gen=this.generation;
   try{
    while(this.enabled&&gen===this.generation&&!document.hidden){
-    const target=this.want.find(p=>{const r=this.rows[p-1];return r?.volume&&!r.failed&&(!r.canvas||Math.abs(r.stamp-r.node.offsetWidth)>2)});
+    const target=this.want.find(p=>this.needsRaster(p));
     const h=this.highlight;
     const highlightPage=h&&!h.done&&this.rows[h.p-1]?.volume?h.p:null;
     const p=highlightPage??target;if(!p)break;
@@ -116,13 +140,13 @@ export class ContinuousReader {
       if(delta&&Math.abs(delta)>1)this.stage.scrollTop+=delta;
       if(p===this.total)this.stage.style.paddingBottom=Math.max(GAP,this.stage.clientHeight-r.node.offsetHeight+GAP)+'px';
      }
-     if(!r.canvas||Math.abs(r.stamp-r.node.offsetWidth)>2){
-      const width=r.node.offsetWidth,scale=Math.min(width/base.width*Math.min(devicePixelRatio||1,2),Math.sqrt(PIXELS/(base.width*base.height))),vp=pdfPage.getViewport({scale});
+     if(this.needsRaster(p)){
+      const width=r.node.offsetWidth,scale=this.targetWidth(p,r)/base.width,vp=pdfPage.getViewport({scale});
       c=document.createElement('canvas');c.className='sr-cont-canvas';c.dataset.page=p;c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);c.setAttribute('aria-label','PDF 第 '+p+' 页');
       const task=pdfPage.render({canvasContext:c.getContext('2d'),viewport:vp});this.painting={p,task};await task.promise;this.painting=null;
       if(gen!==this.generation||!this.enabled||!this.want.includes(p)){c.width=c.height=1;c=null;continue}
       if(r.canvas){r.canvas.remove();r.canvas.width=r.canvas.height=1}
-      r.canvas=c;c=null;r.stamp=width;r.node.append(r.canvas);r.msg.hidden=true;
+      r.canvas=c;c=null;r.stamp=width;r.node.append(r.canvas);r.msg.hidden=true;this.trimRasterBudget();
      }
      if(h&&h===this.highlight&&h.p===p&&!h.done){
       const content=await pdfPage.getTextContent();let boxes=pdfMatches(content,base,h.q);
@@ -153,7 +177,7 @@ export class ContinuousReader {
  }
  takeCanvas(p){const r=this.rows[p-1];if(!r?.canvas)return null;const c=r.canvas;r.canvas=null;c.remove();return c}
  close(){
-  this.enabled=false;this.generation++;this.want=[];this.focusPage=null;this.clearHighlight();cancelAnimationFrame(this.frame);this.frame=0;this.painting?.task.cancel();
+  this.enabled=false;this.generation++;this.want=[];this.sharp.clear();this.focusPage=null;this.clearHighlight();cancelAnimationFrame(this.frame);this.frame=0;this.painting?.task.cancel();
   for(const r of this.rows)if(r.canvas)r.canvas.width=r.canvas.height=1;
   this.rows=[];this.stage.replaceChildren();this.stage.hidden=true;
   if(!this.running&&this.doc){const doc=this.doc;this.doc=null;this.docVolume=null;doc.destroy().catch(()=>{})}
