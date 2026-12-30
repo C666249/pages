@@ -68,6 +68,30 @@ with tempfile.TemporaryDirectory() as d:
     pg.locator('#importBtn').click()
    fc.value.set_files(str(f));expect(pg.locator('#importDialog .sr-trigger')).to_be_visible();expect(pg.locator('#importDialog .sr-trigger')).to_be_disabled();pg.locator('#cancel').click();expect(pg.locator('#importDialog')).to_be_hidden()
    pg.locator('#mapBtn').click();pg.locator('#query').fill('BANANA');pg.locator('#searchBtn').click();assert pg.locator('#results .result').count()==1;pg.locator('#results .result').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===2');pg.wait_for_selector('canvas.paper[data-page="2"]');pg.wait_for_selector('.sr-search-highlight i');no_tap_paint();assert pg.evaluate('''()=>{const i=document.querySelector('.sr-search-highlight i'),c=document.querySelector('canvas.paper'),b=i.getBoundingClientRect(),r=c.getBoundingClientRect();return b.width>3 && (b.left-r.left)/r.width>.09 && (b.left-r.left)/r.width<.2 && (b.top-r.top)/r.height>.13 && (b.top-r.top)/r.height<.19 && getComputedStyle(i.parentElement).pointerEvents==='none'}''');pg.locator('#plus').click();pg.wait_for_selector('.sr-search-highlight i');assert pg.evaluate("Math.abs(document.querySelector('.sr-search-highlight').offsetWidth-document.querySelector('canvas.paper').offsetWidth)<=1");pg.locator('#bookmark').click();expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');pg.wait_for_timeout(100);pg.reload();pg.wait_for_function('window.readerTools?.getCurrentPage()===2');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');pg.wait_for_selector('canvas.paper[data-page="2"]')
+   # Both modes on the same imported book: native vertical scroll, same page on switch, search and bookmarks.
+   pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical'");expect(pg.locator('#stage')).to_be_hidden();pg.wait_for_selector('.sr-cont-page[data-page="2"] canvas')
+   assert pg.evaluate("window.readerTools.getCurrentPage()===2 && getComputedStyle(document.querySelector('#continuousStage')).touchAction.includes('pan-y')")
+   pg.locator('#fit').click()
+   # Native touch through CDP on phones; mouse wheel on desktop.
+   v=pg.locator('#continuousStage');box=v.bounding_box();start=v.evaluate('e=>e.scrollTop')
+   if size<500:
+    cd=ctx.new_cdp_session(pg);x=box['x']+box['width']/2;y=box['y']+box['height']*.82
+    cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+    for i in range(1,9):
+     cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-i*box['height']*.075}]});pg.wait_for_timeout(22)
+    cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+   else:
+    pg.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);pg.mouse.wheel(0,2200)
+   pg.wait_for_function('(start)=>document.querySelector("#continuousStage").scrollTop>start+30',arg=start)
+   pg.evaluate("document.querySelector('#continuousStage').scrollTop=document.querySelector('.sr-cont-page[data-page=\\'3\\']').offsetTop")
+   pg.wait_for_function("window.readerTools.getCurrentPage()===3")
+   pg.wait_for_selector('.sr-cont-page[data-page="3"] canvas')
+   pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='horizontal' && window.readerTools.getCurrentPage()===3");pg.wait_for_selector('canvas.paper[data-page="3"]')
+   pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical'");pg.wait_for_selector('.sr-cont-page[data-page="3"] canvas')
+   pg.locator('#mapBtn').click();pg.locator('#query').fill('BANANA');pg.locator('#searchBtn').click();pg.locator('#results .result').click();pg.wait_for_function("window.readerTools.getCurrentPage()===2");pg.wait_for_selector('.sr-cont-page[data-page="2"] .sr-search-highlight i')
+   pg.wait_for_timeout(350);pg.reload();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical' && window.readerTools.getCurrentPage()===2");pg.wait_for_selector('.sr-cont-page[data-page="2"] canvas');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true')
+   pg.locator('#readMode').click();pg.wait_for_selector('canvas.paper[data-page="2"]')
+   print('PASS both reading modes, actual scroll, same page, keyword and persistence',size)
    pg.locator('#homeBtn').click();pg.wait_for_selector('.book');pg.locator('.book').filter(has_text='刑事诉讼法专题讲座').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===37');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');assert not errors,errors
    print('PASS',size,'legacy resume; PR chapter 23; custom import, outline, keyword, page and bookmark persistence, subject isolation');ctx.close()
    if size==1280:

@@ -37,3 +37,20 @@ html.sr-keyboard-nav :is(button,a,summary,[role="button"],[role="tab"],[role="op
 .sr-search-highlight.fading{opacity:0}.stage.turning .sr-search-highlight{visibility:hidden}
 .result mark{background:#fae7a2;color:inherit;border-radius:3px;padding:0 1px}
 @media(prefers-reduced-motion:reduce){.sr-search-highlight{transition:none}}
+
+/* V0.15 | The two reading directions are separate presentation mechanisms.
+   Vertical reads use native scroll, lightweight page shells and bounded raster windows. */
+#readMode{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:3px;min-height:28px;padding:3px 8px;border-radius:12px;background:linear-gradient(145deg,#fff,#e2eee7);box-shadow:0 2px 6px #315e4820,inset 0 1px 1px #fff;color:#276e60;font-size:11px;font-weight:650;transition:transform .22s cubic-bezier(.22,1.28,.36,1),background .2s}
+#readMode svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#readMode .sr-mode-vertical,#readMode[aria-pressed=true] .sr-mode-horizontal{display:none}
+#readMode[aria-pressed=true] .sr-mode-vertical{display:inline}
+#readMode:active{transform:scale(.94)}#chapter{flex:1}
+.sr-cont-stage{position:absolute;inset:102px 0 56px;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto;touch-action:pan-x pan-y;scrollbar-width:none;background:#e9eeeb;padding-top:8px;-webkit-overflow-scrolling:touch;user-select:none;-webkit-user-select:none}
+.sr-cont-stage::-webkit-scrollbar{display:none}
+body.immersive .sr-cont-stage{inset:0;padding-top:0}
+.sr-cont-page{position:relative;display:block;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #233d3c17;overflow:hidden;flex:none}
+.sr-cont-canvas{display:block;width:100%;height:100%;pointer-events:none}
+.sr-cont-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#f2f6f3);color:#82988d;font-size:13px}
+.sr-cont-page .sr-search-highlight{inset:0;width:100%;height:100%}
+@media(min-width:951px){.sr-cont-stage{bottom:72px}}
+@media(prefers-reduced-motion:reduce){#readMode{transition:none}}
