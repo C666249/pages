@@ -15,6 +15,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright reportlab
+      - run: pip install playwright reportlab pillow
       - run: python -m playwright install --with-deps chromium
       - run: python tests/study-reader/qa.py
