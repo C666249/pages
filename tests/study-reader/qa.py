@@ -91,11 +91,31 @@ with tempfile.TemporaryDirectory() as d:
    pg.locator('#mapBtn').click();pg.locator('#query').fill('BANANA');pg.locator('#searchBtn').click();pg.locator('#results .result').click();pg.wait_for_function("window.readerTools.getCurrentPage()===2");pg.wait_for_selector('.sr-cont-page[data-page="2"] .sr-search-highlight i')
    pg.wait_for_timeout(350);pg.reload();pg.wait_for_function("window.readerTools.getReadingMode()==='vertical' && window.readerTools.getCurrentPage()===2");pg.wait_for_selector('.sr-cont-page[data-page="2"] canvas');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true')
    pg.locator('#readMode').click();pg.wait_for_selector('canvas.paper[data-page="2"]')
+   pg.locator('#next').click();pg.wait_for_function("window.readerTools.getCurrentPage()===3");pg.wait_for_selector('canvas.paper[data-page="3"]')
+   pg.locator('#prev').click();pg.wait_for_function("window.readerTools.getCurrentPage()===2");pg.wait_for_selector('canvas.paper[data-page="2"]')
+   for _ in range(2):pg.locator('#readMode').click();pg.locator('#readMode').click()
+   pg.wait_for_function("window.readerTools.getReadingMode()==='horizontal' && window.readerTools.getCurrentPage()===2");pg.wait_for_selector('canvas.paper[data-page="2"]')
    print('PASS both reading modes, actual scroll, same page, keyword and persistence',size)
    pg.locator('#homeBtn').click();pg.wait_for_selector('.book');pg.locator('.book').filter(has_text='刑事诉讼法专题讲座').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===37');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');assert not errors,errors
    print('PASS',size,'legacy resume; PR chapter 23; custom import, outline, keyword, page and bookmark persistence, subject isolation');ctx.close()
    if size==1280:
     img=Image.new('RGB',(1400,700),'white');draw=ImageDraw.Draw(img);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',90);draw.text((60,200),'ORCHID SCAN TEST',font=font,fill='black');im=pathlib.Path(d)/'scan.png';img.save(im);scan=pathlib.Path(d)/'scan.pdf';c=canvas.Canvas(str(scan));c.drawImage(str(im),30,400,width=530,height=265);c.showPage();c.save()
     cx=b.new_context(viewport={'width':390,'height':800},reduced_motion='reduce');pp=cx.new_page();pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(scan));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000);pp.locator('#mapBtn').click();pp.locator('#ocrBtn').wait_for(state='visible',timeout=90000);pp.locator('#ocrBtn').click();pp.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 1 页') || document.querySelector('#indexStatus').textContent.includes('OCR 停止')",timeout=180000);status=pp.locator('#indexStatus').inner_text();assert '已识别 1 页' in status,status;pp.locator('#query').fill('ORCHID');pp.locator('#searchBtn').click();assert pp.locator('#results .result').count()==1;pp.locator('#results .result').click();pp.wait_for_selector('.sr-search-highlight i',timeout=10000);assert pp.evaluate("document.querySelector('.sr-search-highlight i').getBoundingClientRect().width>2");print('PASS scanned image OCR, exact page result, and word-coordinate highlight');cx.close()
+  # 60-page synthetic book: far jumps and rapid direction reversal must not rasterize the whole book.
+  large=pathlib.Path(d)/'large.pdf';c=canvas.Canvas(str(large))
+  for i in range(1,61):
+   if i%3==0:c.setPageSize((612,792))
+   else:c.setPageSize((595,842))
+   c.drawString(40,700,f'LOCAL FIXTURE PAGE {i}');c.showPage()
+  c.save()
+  cx=b.new_context(viewport={'width':390,'height':800},has_touch=True,is_mobile=True);pp=cx.new_page()
+  pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(large));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000)
+  pp.locator('#readMode').click();pp.wait_for_selector('.sr-cont-page[data-page="1"] canvas');assert pp.locator('.sr-cont-page').count()==60
+  pp.evaluate('window.readerTools.goToPage(52)');pp.wait_for_selector('.sr-cont-page[data-page="52"] canvas',timeout=90000);pp.wait_for_function('window.readerTools.getCurrentPage()===52')
+  pp.wait_for_timeout(750);assert 1<=pp.locator('.sr-cont-canvas').count()<=7
+  pp.evaluate('window.readerTools.goToPage(4)');pp.evaluate('window.readerTools.goToPage(58)');pp.evaluate('window.readerTools.goToPage(60)')
+  pp.wait_for_function('window.readerTools.getCurrentPage()===60');pp.wait_for_selector('.sr-cont-page[data-page="60"] canvas',timeout=90000)
+  pp.locator('#readMode').click();pp.wait_for_selector('canvas.paper[data-page="60"]');assert pp.locator('.sr-cont-canvas').count()==0
+  print('PASS sixty-page bounded raster window, mixed sizes, far jumps and clean exit');cx.close()
   b.close()
 server.shutdown()
