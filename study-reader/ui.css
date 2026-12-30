@@ -22,3 +22,18 @@ dialog.sr-glass .actions button.danger{background:linear-gradient(145deg,#fff5f3
 @media(max-width:350px){dialog.sr-glass{padding:18px}.sr-field{margin-top:10px}}
 
 .sr-select .sr-trigger{display:flex!important;min-height:46px;height:auto;line-height:1.45;width:100%;padding:11px 13px;text-align:left;gap:10px}.sr-select .sr-trigger svg.sr-chevron{width:18px;height:18px}.sr-select .sr-trigger:active{transform:none}
+
+/* V0.14 | One touch-feedback policy for shelf, reader, dialogs and injected controls.
+   Disable the UA's rectangular tap paint, not the component's own press animation.
+   Pointer focus must not show a keyboard ring; genuine keyboard focus remains visible. */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+html:not(.sr-keyboard-nav) :is(button,a,summary,[role="button"],[role="tab"],[role="option"],[tabindex]):focus{outline:none!important}
+html.sr-keyboard-nav :is(button,a,summary,[role="button"],[role="tab"],[role="option"],[tabindex]):focus-visible{outline:2px solid var(--sr-accent)!important;outline-offset:2px}
+:is(input,textarea,select):focus{outline-color:var(--sr-accent)}
+
+/* Read-only, local highlight layer over the source PDF. Never intercept reading gestures. */
+.sr-search-highlight{position:absolute;z-index:2;pointer-events:none;overflow:hidden;transition:opacity .25s ease}
+.sr-search-highlight i{position:absolute;display:block;background:rgba(255,208,54,.43);border-radius:2px;box-shadow:0 0 0 1px #e4b21755;mix-blend-mode:multiply}
+.sr-search-highlight.fading{opacity:0}.stage.turning .sr-search-highlight{visibility:hidden}
+.result mark{background:#fae7a2;color:inherit;border-radius:3px;padding:0 1px}
+@media(prefers-reduced-motion:reduce){.sr-search-highlight{transition:none}}

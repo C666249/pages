@@ -1,3 +1,8 @@
+// Shared input modality: native tap paint must never replace custom component feedback.
+const keyboardMode=on=>{document.documentElement.classList.toggle('sr-keyboard-nav',on);document.body?.classList.toggle('keyboard-nav',on)};
+document.addEventListener('pointerdown',()=>keyboardMode(false),true);
+document.addEventListener('touchstart',()=>keyboardMode(false),{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(['Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)&&(!e.target.matches?.('input,textarea,[contenteditable=true]')||e.key==='Tab'))keyboardMode(true)},true);
 
 const svg=(path,cls='')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
