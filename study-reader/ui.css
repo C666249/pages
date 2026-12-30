@@ -54,3 +54,13 @@ body.immersive .sr-cont-stage{inset:0;padding-top:0}
 .sr-cont-page .sr-search-highlight{inset:0;width:100%;height:100%}
 @media(min-width:951px){.sr-cont-stage{bottom:72px}}
 @media(prefers-reduced-motion:reduce){#readMode{transition:none}}
+
+/* V0.16 | The directory shares the bottom bar, before the page control. */
+.controls #tocBtn{flex:none}
+.controls #tocBtn[aria-expanded=true]{background:#e0eee8}
+@media(max-width:370px){
+ .controls{gap:2px;padding-inline:3px}
+ .controls button[aria-label]{width:clamp(29px,9.7vw,34px);min-width:0;padding-inline:4px}
+ .controls input{width:39px}
+ .controls #bookPageTotal{font-size:10px}
+}
