@@ -20,16 +20,48 @@ with tempfile.TemporaryDirectory() as d:
    ctx=b.new_context(viewport={'width':size,'height':800},device_scale_factor=1,has_touch=size<500,is_mobile=size<500);pg=ctx.new_page();errors=[];pg.on('pageerror',lambda err:errors.append(str(err)))
    # seed legacy state but do not generate or publish any real source material
    pg.goto(base+'/study-reader/');pg.wait_for_selector('.book')
+   # Stable DOM identity, real neighbor displacement, and quick reversal.
+   pg.evaluate("window.navIdentity=Array.from(document.querySelectorAll('#subjects button'))")
+   before=pg.evaluate("Array.from(document.querySelectorAll('#subjects button'),b=>({x:b.offsetLeft,w:b.getBoundingClientRect().width}))")
+   pg.get_by_role('tab',name='刑事诉讼法',exact=True).click()
+   pg.wait_for_timeout(90)
+   mid=pg.evaluate("Array.from(document.querySelectorAll('#subjects button'),b=>({x:b.offsetLeft,w:b.getBoundingClientRect().width}))")
+   pg.wait_for_timeout(350)
+   after=pg.evaluate("Array.from(document.querySelectorAll('#subjects button'),b=>({x:b.offsetLeft,w:b.getBoundingClientRect().width}))")
+   assert after[1]['w']>before[1]['w']+5,(before,mid,after)
+   assert after[0]['w']<before[0]['w']-5,(before,after)
+   assert after[2]['x']!=before[2]['x'] or after[1]['x']!=before[1]['x'],(before,after)
+   assert pg.evaluate("window.navIdentity.every((b,i)=>b===document.querySelectorAll('#subjects button')[i])")
+   for name in ['全部','刑事诉讼法','全部','刑事诉讼法','全部']:
+    pg.get_by_role('tab',name=name,exact=True).click()
+   expect(pg.get_by_role('tab',name='全部',exact=True)).to_have_attribute('aria-selected','true')
+   assert pg.locator('#subjects [aria-selected=true]').count()==1
+   assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   # Glass form: no new-subject field on normal path; custom picker and file control.
+   pg.locator('#add').click();expect(pg.locator('#customWrap')).to_be_hidden();expect(pg.locator('#file')).to_be_hidden()
+   pg.locator('#confirm').click();expect(pg.locator('#status')).to_have_text('请先选择 PDF 文件')
+   pg.locator('.sr-trigger').click();pg.get_by_role('option',name='新增科目',exact=True).click();expect(pg.locator('#customWrap')).to_be_visible()
+   pg.locator('.sr-trigger').click();pg.get_by_role('option',name='公共关系',exact=True).click();expect(pg.locator('#customWrap')).to_be_hidden()
+   pg.locator('#cancel').click();expect(pg.locator('#dialog')).to_be_hidden()
+   print('PASS jelly and custom form',size, 'initial widths',before[0]['w'],before[1]['w'],'retarget widths',after[0]['w'],after[1]['w'])
    pg.evaluate('''async()=>{const db=await new Promise((ok,no)=>{let r=indexedDB.open('criminal-reader-v1',1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});await new Promise((ok,no)=>{const t=db.transaction('state','readwrite');t.objectStore('state').put(37,'page');t.objectStore('state').put([37],'marks');t.oncomplete=ok;t.onerror=no});db.close()}''')
    pg.locator('.book').filter(has_text='刑事诉讼法专题讲座').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===37');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');pg.locator('#homeBtn').click();pg.wait_for_selector('.book');
-   pg.get_by_role('button',name='公共关系',exact=True).click();assert pg.locator('.book').count()==1
+   pg.get_by_role('tab',name='公共关系',exact=True).click();assert pg.locator('.book').count()==1
    pg.locator('.book').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===1');assert pg.locator('#bookPageTotal').inner_text()=='/ 19';pg.locator('#tocBtn').click();pg.get_by_role('button',name='危机公共关系',exact=True).click();pg.get_by_role('button',name='23. 涉警危机公关分类与应对',exact=False).click();pg.wait_for_function('window.readerTools?.getCurrentPage()===15');pg.locator('#homeBtn').click();pg.wait_for_selector('.book')
-   pg.locator('#add').click();pg.locator('#subject').select_option('新增科目');pg.locator('#custom').fill('测试科目');pg.locator('#file').set_input_files(str(f));pg.locator('#confirm').click();pg.wait_for_url('**/read.html?book=local-*',timeout=90000);pg.wait_for_selector('canvas.paper',timeout=90000);pg.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 3 页')",timeout=90000)
+   pg.locator('#add').click();pg.locator('.sr-trigger').click();pg.get_by_role('option',name='新增科目',exact=True).click();pg.locator('#custom').fill('测试科目')
+   with pg.expect_file_chooser() as fc:
+    pg.locator('#pickFile').click()
+   fc.value.set_files(str(f));expect(pg.locator('#fileTitle')).to_have_text(f.name)
+   pg.locator('#confirm').click();pg.wait_for_url('**/read.html?book=local-*',timeout=90000);pg.wait_for_selector('canvas.paper',timeout=90000);pg.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 3 页')",timeout=90000)
+   # Check the reader replacement panel without modifying the book.
+   with pg.expect_file_chooser() as fc:
+    pg.locator('#importBtn').click()
+   fc.value.set_files(str(f));expect(pg.locator('#importDialog .sr-trigger')).to_be_visible();expect(pg.locator('#importDialog .sr-trigger')).to_be_disabled();pg.locator('#cancel').click();expect(pg.locator('#importDialog')).to_be_hidden()
    pg.locator('#mapBtn').click();pg.locator('#query').fill('BANANA');pg.locator('#searchBtn').click();assert pg.locator('#results .result').count()==1;pg.locator('#results .result').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===2');pg.wait_for_selector('canvas.paper[data-page="2"]');pg.locator('#bookmark').click();expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');pg.wait_for_timeout(100);pg.reload();pg.wait_for_function('window.readerTools?.getCurrentPage()===2');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');pg.wait_for_selector('canvas.paper[data-page="2"]')
    pg.locator('#homeBtn').click();pg.wait_for_selector('.book');pg.locator('.book').filter(has_text='刑事诉讼法专题讲座').click();pg.wait_for_function('window.readerTools?.getCurrentPage()===37');expect(pg.locator('#bookmark')).to_have_attribute('aria-pressed','true');assert not errors,errors
    print('PASS',size,'legacy resume; PR chapter 23; custom import, outline, keyword, page and bookmark persistence, subject isolation');ctx.close()
    if size==1280:
     img=Image.new('RGB',(1400,700),'white');draw=ImageDraw.Draw(img);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',90);draw.text((60,200),'ORCHID SCAN TEST',font=font,fill='black');im=pathlib.Path(d)/'scan.png';img.save(im);scan=pathlib.Path(d)/'scan.pdf';c=canvas.Canvas(str(scan));c.drawImage(str(im),30,400,width=530,height=265);c.showPage();c.save()
-    cx=b.new_context(viewport={'width':390,'height':800});pp=cx.new_page();pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(scan));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000);pp.locator('#mapBtn').click();pp.locator('#ocrBtn').wait_for(state='visible',timeout=90000);pp.locator('#ocrBtn').click();pp.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 1 页') || document.querySelector('#indexStatus').textContent.includes('OCR 停止')",timeout=180000);status=pp.locator('#indexStatus').inner_text();assert '已识别 1 页' in status,status;pp.locator('#query').fill('ORCHID');pp.locator('#searchBtn').click();assert pp.locator('#results .result').count()==1;print('PASS scanned image OCR and exact page result');cx.close()
+    cx=b.new_context(viewport={'width':390,'height':800},reduced_motion='reduce');pp=cx.new_page();pp.goto(base+'/study-reader/');pp.wait_for_selector('.book');pp.locator('#add').click();pp.locator('#file').set_input_files(str(scan));pp.locator('#confirm').click();pp.wait_for_url('**/read.html?book=local-*',timeout=90000);pp.wait_for_selector('canvas.paper',timeout=90000);pp.locator('#mapBtn').click();pp.locator('#ocrBtn').wait_for(state='visible',timeout=90000);pp.locator('#ocrBtn').click();pp.wait_for_function("document.querySelector('#indexStatus').textContent.includes('已识别 1 页') || document.querySelector('#indexStatus').textContent.includes('OCR 停止')",timeout=180000);status=pp.locator('#indexStatus').inner_text();assert '已识别 1 页' in status,status;pp.locator('#query').fill('ORCHID');pp.locator('#searchBtn').click();assert pp.locator('#results .result').count()==1;print('PASS scanned image OCR and exact page result');cx.close()
   b.close()
 server.shutdown()
