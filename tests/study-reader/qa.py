@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory() as d:
    else:
     pg.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);pg.mouse.wheel(0,2200)
    pg.wait_for_function('(start)=>document.querySelector("#continuousStage").scrollTop>start+30',arg=start)
-   pg.evaluate("document.querySelector('#continuousStage').scrollTop=document.querySelector('.sr-cont-page[data-page=\\'3\\']').offsetTop")
+   pg.evaluate("""document.querySelector('#continuousStage').scrollTop=document.querySelector('.sr-cont-page[data-page="3"]').offsetTop""")
    pg.wait_for_function("window.readerTools.getCurrentPage()===3")
    pg.wait_for_selector('.sr-cont-page[data-page="3"] canvas')
    pg.locator('#readMode').click();pg.wait_for_function("window.readerTools.getReadingMode()==='horizontal' && window.readerTools.getCurrentPage()===3");pg.wait_for_selector('canvas.paper[data-page="3"]')
