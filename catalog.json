@@ -10,6 +10,11 @@
         "path": "beijing-hotels/",
         "title": "北京 · 酒店选址",
         "source": "beijing-hotels/index.html"
+      },
+      {
+        "path": "beijing-hotels/sdk-preview.html",
+        "title": "北京 · 酒店选址",
+        "source": "beijing-hotels/sdk-preview.html"
       }
     ]
   },

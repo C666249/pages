@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 25 个项目、70 个 HTML 页面（含历史版本及子页）。
+共 25 个项目、71 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@
 
 ### 北京 · 酒店选址
 - [北京 · 酒店选址 · beijing-hotels/](https://c666249.github.io/pages/beijing-hotels/)
+- [北京 · 酒店选址 · beijing-hotels/sdk-preview.html](https://c666249.github.io/pages/beijing-hotels/sdk-preview.html)
 
 ### 别挂电话
 - [别挂电话 · V5 视频制作工作台 · bie-gua-dian-hua/](https://c666249.github.io/pages/bie-gua-dian-hua/) · [旧址](https://c666249.github.io/study-hub/bie-gua-dian-hua/)
