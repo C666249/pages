@@ -411,6 +411,20 @@
     ]
   },
   {
+    "path": "music-ui",
+    "name": "SONA · 流动氛围实验",
+    "category": "其他网页",
+    "entry": "music-ui/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "music-ui/",
+        "title": "SONA · 流动氛围实验",
+        "source": "music-ui/index.html"
+      }
+    ]
+  },
+  {
     "path": "na-sheng-ma",
     "name": "那声妈",
     "category": "剧本工作台",

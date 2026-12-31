@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 26 个项目、71 个 HTML 页面（含历史版本及子页）。
+共 27 个项目、72 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | Lunaxy Music · Android 播放器 | 交互作品 | [打开](https://c666249.github.io/pages/lunaxy-music/) | — | [源码](https://github.com/C666249/pages/tree/main/lunaxy-music) |
 | 管理学独立思维导图 | 历史版本 | [打开](https://c666249.github.io/pages/management/chapter-03/) | [旧链接](https://c666249.github.io/study-hub/management/chapter-03/) | [源码](https://github.com/C666249/pages/tree/main/management) |
 | 读书班小组研讨 | 课程汇报 | [打开](https://c666249.github.io/pages/mao-speech/) | [旧链接](https://c666249.github.io/study-hub/mao-speech/) | [源码](https://github.com/C666249/pages/tree/main/mao-speech) |
+| SONA · 流动氛围实验 | 其他网页 | [打开](https://c666249.github.io/pages/music-ui/) | — | [源码](https://github.com/C666249/pages/tree/main/music-ui) |
 | 那声妈 | 剧本工作台 | [打开](https://c666249.github.io/pages/na-sheng-ma/) | [旧链接](https://c666249.github.io/study-hub/na-sheng-ma/) | [源码](https://github.com/C666249/pages/tree/main/na-sheng-ma) |
 | 纪律研习室 | 学习工具 | [打开](https://c666249.github.io/pages/npa-discipline/) | [旧链接](https://c666249.github.io/study-hub/npa-discipline/) | [源码](https://github.com/C666249/pages/tree/main/npa-discipline) |
 | 知序 · 政治理论 | 学习工具 | [打开](https://c666249.github.io/pages/political-theory-2026/) | [旧链接](https://c666249.github.io/study-hub/political-theory-2026/) | [源码](https://github.com/C666249/pages/tree/main/political-theory-2026) |
@@ -119,6 +120,9 @@
 
 ### 读书班小组研讨
 - [从人民当家作主到执政为民 · 小组研讨 · mao-speech/](https://c666249.github.io/pages/mao-speech/) · [旧址](https://c666249.github.io/study-hub/mao-speech/)
+
+### SONA · 流动氛围实验
+- [SONA · 流动氛围实验 · music-ui/](https://c666249.github.io/pages/music-ui/)
 
 ### 那声妈
 - [那声妈 V5.3 连续性工作台 · na-sheng-ma/](https://c666249.github.io/pages/na-sheng-ma/) · [旧址](https://c666249.github.io/study-hub/na-sheng-ma/)
