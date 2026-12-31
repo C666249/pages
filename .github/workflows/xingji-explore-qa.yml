@@ -1,0 +1,46 @@
+name: Xingji exploration live QA
+on:
+  push:
+    branches: ["qa/xingji-explore"]
+permissions:
+  contents: read
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - name: Real SDK integration, mobile touch and regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > explore-qa.cjs <<'EOF'
+          const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert');
+          (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          const url='https://c666249.github.io/pages/travel/';
+          const page=await b.newPage({viewport:{width:390,height:820},hasTouch:true,isMobile:true,deviceScaleFactor:2,geolocation:{longitude:116.4074,latitude:39.9042,accuracy:20},permissions:['geolocation']});
+          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          await page.route(url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:fs.readFileSync('travel/index.html','utf8')}));
+          await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+          await page.locator('.itin-marker').first().waitFor({state:'attached',timeout:35000});await page.waitForTimeout(800);
+          const count=()=>page.evaluate(()=>itineraryMarkers.size);
+          assert((await count())>=16);
+          async function menu(id){await page.locator('#mapMore').tap();await page.waitForTimeout(620);await page.locator(id).tap();await page.waitForTimeout(500)}
+          async function query(kind,q){await page.locator('#exploreTabs button[data-kind='+kind+']').tap();await page.locator('#exploreQuery').fill(q);await page.locator('#exploreFind').tap();await page.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});console.log('QUERY',kind,await page.locator('#exploreStatus').innerText(),await page.locator('.explore-row-main strong').first().innerText());}
+          await menu('#exploreOpen');await page.locator('#nearChips [data-query="餐厅"]').tap();await page.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});
+          console.log('NEAR',await page.locator('#exploreStatus').innerText(),await page.evaluate(()=>exploreLayers.length));assert((await page.evaluate(()=>exploreLayers.length))>0);
+          await query('station','东直门');assert((await page.evaluate(()=>exploreLayers.length))>0);
+          await query('line','1路');await page.locator('.explore-row .explore-act').first().tap();await page.locator('.explore-line-detail .route-timeline li').first().waitFor({state:'visible'});
+          console.log('LINE STOPS',await page.locator('.explore-line-detail .route-timeline li').count(),await page.evaluate(()=>exploreLayers.length));assert((await page.locator('.explore-line-detail .route-timeline li').count())>2);
+          await page.locator('#exploreClose').tap();assert(await page.evaluate(()=>!exploreKind&&exploreLayers.length===0&&itineraryMode));
+          await menu('#mapLocate');await page.waitForFunction(()=>gpsOverlays.length===2,{timeout:20000});console.log('GPS simulated permission',await page.evaluate(()=>gpsOverlays.length));
+          await menu('#mapLayer');assert(await page.evaluate(()=>satelliteOn&&satelliteLayers.length===2));await menu('#mapLayer');assert(await page.evaluate(()=>!satelliteOn));
+          await menu('#indoorOpen');await page.locator('#exploreQuery').fill('朝阳大悦城');await page.locator('#exploreFind').tap();await page.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});await page.locator('.explore-row .explore-act').first().tap();await page.waitForTimeout(3500);
+          console.log('INDOOR',await page.locator('#exploreStatus').innerText(),await page.evaluate(()=>({zoom:sdk.getZoom(),instance:!!sdk.indoorMap,floorbars:document.querySelectorAll('.amap-indoormap-floorbar-control').length})));
+          assert(await page.evaluate(()=>sdk.getZoom()>17));
+          await page.locator('#exploreClose').tap();await page.locator('.itin-row').first().tap();await page.waitForTimeout(750);await page.locator('#placeRoute').tap();await page.locator('#routeFind').tap();await page.locator('.route-plan-card').first().waitFor({state:'visible',timeout:25000});
+          assert(await page.evaluate(()=>routePlans.length>0&&exploreLayers.length===0));console.log('REGRESSION route',await page.locator('.route-plan-card').count());
+          if(errors.length)throw Error('Page errors: '+errors.join(';'));await b.close();console.log('PASS live mobile explore tests')})().catch(e=>{console.error(e);process.exit(1)})
+          EOF
+          node explore-qa.cjs
