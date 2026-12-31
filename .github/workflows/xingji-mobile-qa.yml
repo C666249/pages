@@ -1,0 +1,52 @@
+name: Xingji mobile sheet QA
+on:
+  push:
+    branches: ["qa/xingji-mobile-sheet"]
+permissions:
+  contents: read
+jobs:
+  touch-and-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install isolated test runner
+        run: npm install --no-save playwright
+      - name: Serve and test source at phone sizes
+        run: |
+          python3 -m http.server 8877 > /tmp/xingji-http.log 2>&1 &
+          mkdir -p /tmp/xingji-qa
+          cat > xingji-check.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          for(const width of [320,390,430]){
+          const page=await b.newPage({viewport:{width,height:820},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          await page.route('https://**/*',route=>route.abort());
+          await page.goto('http://127.0.0.1:8877/travel/',{waitUntil:'domcontentloaded'});
+          await page.locator('#sheetGrab').waitFor({state:'visible'});
+          const metrics=()=>page.evaluate(()=>{const r=e=>e.getBoundingClientRect();const m=r(document.querySelector('#amapSDK')),s=r(document.querySelector('.panel')),g=r(document.querySelector('#sheetGrab')),c=r(document.querySelector('#sheetBody'));return {win:[innerWidth,innerHeight],map:[m.width,m.height,m.top],sheet:[s.width,s.height,s.top,s.bottom],handle:[g.x+g.width/2,g.y+g.height/2],scroll:c.height,bodyScroll:document.documentElement.scrollHeight,rows:document.querySelectorAll('.itin-row').length,overflow:document.documentElement.scrollWidth>innerWidth}});
+          let initial=await metrics();const cdp=await page.context().newCDPSession(page);const x=initial.handle[0],y=initial.handle[1];
+          await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+          for(let i=1;i<=8;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-i*22}]});await page.waitForTimeout(16)}
+          let drag=await metrics();await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(650);let expanded=await metrics();
+          const yy=expanded.handle[1];await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:yy}]});
+          for(let i=1;i<=10;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:yy+i*31}]});await page.waitForTimeout(16)}
+          await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(650);let collapsed=await metrics();
+          if(!(drag.sheet[1]>initial.sheet[1]+110&&expanded.sheet[1]>initial.sheet[1]+100&&collapsed.sheet[1]<expanded.sheet[1]-180&&JSON.stringify(initial.map)===JSON.stringify(drag.map)&&JSON.stringify(initial.map)===JSON.stringify(collapsed.map)&&initial.rows===16&&initial.bodyScroll===820&&!initial.overflow))throw Error(JSON.stringify({initial,drag,expanded,collapsed,errors}));
+          await page.locator('#mapMore').tap();await page.locator('#routeOpen').tap();await page.waitForTimeout(650);
+          if(!await page.locator('#routePanel').isVisible()||await page.locator('#routeModes button').count()!==4)throw Error('route controls missing');
+          await page.screenshot({path:'/tmp/xingji-qa/route-'+width+'.png'});
+          await page.locator('#routeClose').tap();await page.waitForTimeout(500);
+          if(!await page.locator('#itineraryPanel').isVisible())throw Error('return failure');
+          if(errors.length)throw Error(errors.join('; '));
+          await page.screenshot({path:'/tmp/xingji-qa/home-'+width+'.png'});
+          console.log(JSON.stringify({width,initial,drag,expanded,collapsed,errors}));await page.close();
+          }await b.close();console.log('PASS 3 phone widths: real touch drag, stable map geometry, route open/close, no page errors')})().catch(e=>{console.error(e);process.exit(1)})
+          EOF
+          node xingji-check.cjs | tee /tmp/xingji-qa/result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xingji-mobile-qa
+          path: /tmp/xingji-qa
