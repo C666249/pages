@@ -1,0 +1,43 @@
+name: Xingji explore polish QA
+on:
+  push:
+    branches: ["qa/xingji-explore-polish"]
+permissions:
+  contents: read
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright
+      - name: Mobile and desktop live map UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > polish-qa.cjs <<'EOF'
+          const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert');
+          (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          const url='https://c666249.github.io/pages/travel/';
+          for(const [width,height,reduced] of [[320,720,false],[390,820,false],[430,900,false],[1280,900,false],[390,820,true]]){
+          const p=await b.newPage({viewport:{width,height},isMobile:width<720,hasTouch:width<720,reducedMotion:reduced?'reduce':'no-preference'});
+          const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.route(url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:fs.readFileSync('travel/index.html','utf8')}));
+          await p.goto(url,{waitUntil:'domcontentloaded'});await p.locator('.itin-marker').first().waitFor({state:'attached',timeout:35000});
+          const hit=async x=>width<720?await p.locator(x).tap():await p.locator(x).click();
+          assert(await p.locator('#plus,#minus').count()===0);
+          await hit('#mapMore');await p.waitForTimeout(600);await hit('#exploreOpen');await p.waitForTimeout(500);
+          const measure=()=>p.evaluate(()=>{const row=document.querySelector('#exploreTabs'),r=row.getBoundingClientRect(),items=[...row.querySelectorAll('button')].map(x=>{const b=x.getBoundingClientRect();return {x:b.left,w:b.width,h:b.height,selected:x.getAttribute('aria-pressed')==='true'}});return{items,left:r.left,right:r.right,overflow:document.documentElement.scrollWidth-innerWidth,map:document.querySelectorAll('#amapSDK').length}});
+          const a=await measure();assert(a.items[0].selected&&a.items[0].w>a.items[1].w*1.2);
+          await hit('#exploreTabs [data-kind=station]');await p.waitForTimeout(100);const mid=await measure();await p.waitForTimeout(380);const settled=await measure();
+          assert(settled.items[1].selected&&settled.items[1].w>settled.items[0].w*1.2);
+          if(!reduced)assert(mid.items[1].w>a.items[1].w&&mid.items[1].w<=settled.items[1].w+3);
+          await p.evaluate(()=>{const bs=[...document.querySelectorAll('#exploreTabs button')];bs[3].click();setTimeout(()=>bs[0].click(),35);setTimeout(()=>bs[2].click(),70)});
+          await p.waitForTimeout(600);const end=await measure();assert(end.items[2].selected&&end.items[2].w>end.items[0].w*1.2);
+          for(const sample of [a,mid,settled,end]){assert(sample.overflow<=1&&sample.map===1&&sample.items.every((x,i)=>x.x>=sample.left-1&&x.x+x.w<=sample.right+1&&(i===0||x.x>=sample.items[i-1].x+sample.items[i-1].w-1)))}
+          assert(!(await p.locator('#exploreContext').isVisible()));await hit('#exploreTabs [data-kind=near]');await p.waitForTimeout(450);assert(await p.locator('#nearOptions').isVisible());
+          if(width===390&&!reduced){await hit('#nearChips [data-query="餐厅"]');await p.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});console.log('REAL NEARBY',await p.locator('#exploreStatus').innerText())}
+          await hit('#exploreClose');await p.locator('.itin-row').first().waitFor({state:'visible'});
+          if(errors.length)throw Error(errors.join('; '));console.log('PASS',width,reduced,JSON.stringify({before:a.items.map(x=>Math.round(x.w)),during:mid.items.map(x=>Math.round(x.w)),after:settled.items.map(x=>Math.round(x.w)),last:end.items.map(x=>Math.round(x.w))}));await p.close()
+          }await b.close()})().catch(e=>{console.error(e);process.exit(1)})
+          EOF
+          node polish-qa.cjs
