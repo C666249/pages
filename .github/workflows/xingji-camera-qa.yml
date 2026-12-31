@@ -24,7 +24,7 @@ jobs:
           const page=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2});
           const errors=[];page.on('pageerror',e=>errors.push(e.message));
           const url='https://c666249.github.io/pages/travel/';
-          for(let tries=0;;tries++){await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});if(await page.evaluate(()=>[...document.scripts].some(s=>s.textContent.includes('Three real controls, one shared top row.'))))break;if(tries>=5)throw Error('Deployment not current');await page.waitForTimeout(6000)}
+          for(let tries=0;;tries++){await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});if(await page.evaluate(()=>[...document.scripts].some(s=>s.textContent.includes('Drag only translates the existing map camera'))))break;if(tries>=5)throw Error('Deployment not current');await page.waitForTimeout(6000)}
           await page.locator('.itin-marker').first().waitFor({state:'attached',timeout:35000});
           await page.waitForTimeout(1200);
           const overview=await page.evaluate(()=>{const rect=cameraRect(),pts=[...itineraryMarkers.values()].filter(v=>!v.filtered).map(v=>sdk.lngLatToContainer(v.marker.getPosition()));return {zoom:sdk.getZoom(),rect,n:pts.length,minX:Math.min(...pts.map(p=>p.x)),maxX:Math.max(...pts.map(p=>p.x)),minY:Math.min(...pts.map(p=>p.y)),maxY:Math.max(...pts.map(p=>p.y)),sheetTop:document.querySelector('.panel').getBoundingClientRect().top}});
