@@ -2,7 +2,7 @@
 
 此目录由每次 main 发布自动生成。
 
-共 25 个项目、70 个 HTML 页面（含历史版本及子页）。
+共 26 个项目、71 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@
 | 流式渲染测试 | 实验展示 | [打开](https://c666249.github.io/pages/stream-test.html) | [旧链接](https://c666249.github.io/study-hub/stream-test.html) | [源码](https://github.com/C666249/pages/tree/main/stream-test.html) |
 | 研习录 · 期末知识馆 | 学习工具 | [打开](https://c666249.github.io/pages/study-atelier/) | [旧链接](https://c666249.github.io/study-hub/study-atelier/) | [源码](https://github.com/C666249/pages/tree/main/study-atelier) |
 | Study Reader · 学阅 | 其他网页 | [打开](https://c666249.github.io/pages/study-reader/) | — | [源码](https://github.com/C666249/pages/tree/main/study-reader) |
+| 行迹 · 旅行地图 | 其他网页 | [打开](https://c666249.github.io/pages/travel/) | — | [源码](https://github.com/C666249/pages/tree/main/travel) |
 | 全楼都知道 | 剧本工作台 | [打开](https://c666249.github.io/pages/whole-building/) | [旧链接](https://c666249.github.io/study-hub/whole-building/) | [源码](https://github.com/C666249/pages/tree/main/whole-building) |
 | 再转一圈 | 剧本工作台 | [打开](https://c666249.github.io/pages/zai-zhuan-yi-quan/) | [旧链接](https://c666249.github.io/study-hub/zai-zhuan-yi-quan/) | [源码](https://github.com/C666249/pages/tree/main/zai-zhuan-yi-quan) |
 
@@ -147,6 +148,9 @@
 ### Study Reader · 学阅
 - [Study Reader · 学阅 · study-reader/](https://c666249.github.io/pages/study-reader/)
 - [Study Reader · 学阅 · study-reader/read.html](https://c666249.github.io/pages/study-reader/read.html)
+
+### 行迹 · 旅行地图
+- [行迹 · 旅行地图 · travel/](https://c666249.github.io/pages/travel/)
 
 ### 全楼都知道
 - [全楼都知道 · 剧本 · whole-building/](https://c666249.github.io/pages/whole-building/) · [旧址](https://c666249.github.io/study-hub/whole-building/)

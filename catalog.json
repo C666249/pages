@@ -547,6 +547,20 @@
     ]
   },
   {
+    "path": "travel",
+    "name": "行迹 · 旅行地图",
+    "category": "其他网页",
+    "entry": "travel/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "travel/",
+        "title": "行迹 · 旅行地图",
+        "source": "travel/index.html"
+      }
+    ]
+  },
+  {
     "path": "whole-building",
     "name": "全楼都知道",
     "category": "剧本工作台",
