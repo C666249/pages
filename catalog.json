@@ -1,14 +1,14 @@
 [
   {
     "path": "beijing-hotels",
-    "name": "北京 · 酒店选址",
+    "name": "行迹 · 旅行地图",
     "category": "其他网页",
     "entry": "beijing-hotels/",
     "legacy": false,
     "pages": [
       {
         "path": "beijing-hotels/",
-        "title": "北京 · 酒店选址",
+        "title": "行迹 · 旅行地图",
         "source": "beijing-hotels/index.html"
       }
     ]
