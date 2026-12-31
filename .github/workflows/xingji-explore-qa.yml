@@ -20,7 +20,7 @@ jobs:
           (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
           const url='https://c666249.github.io/pages/travel/';
           const page=await b.newPage({viewport:{width:390,height:820},hasTouch:true,isMobile:true,deviceScaleFactor:2,geolocation:{longitude:116.4074,latitude:39.9042,accuracy:20},permissions:['geolocation']});
-          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          const errors=[];page.on('pageerror',e=>errors.push(String(e.stack||e.message).split('\n').slice(0,3).join(' | ').replace(/https?:\/\/[^\s)]+/g,'[SDK URL]')));
           await page.route(url,r=>r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:fs.readFileSync('travel/index.html','utf8')}));
           await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
           await page.locator('.itin-marker').first().waitFor({state:'attached',timeout:35000});await page.waitForTimeout(800);
@@ -36,9 +36,9 @@ jobs:
           await page.locator('#exploreClose').tap();assert(await page.evaluate(()=>!exploreKind&&exploreLayers.length===0&&itineraryMode));
           await menu('#mapLocate');await page.waitForFunction(()=>gpsOverlays.length===2,{timeout:20000});console.log('GPS simulated permission',await page.evaluate(()=>gpsOverlays.length));
           await menu('#mapLayer');assert(await page.evaluate(()=>satelliteOn&&satelliteLayers.length===2));await menu('#mapLayer');assert(await page.evaluate(()=>!satelliteOn));
-          await menu('#indoorOpen');await page.locator('#exploreQuery').fill('朝阳大悦城');await page.locator('#exploreFind').tap();await page.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});await page.locator('.explore-row .explore-act').first().tap();await page.waitForTimeout(7500);
+          await menu('#indoorOpen');await page.locator('#exploreQuery').fill('朝阳大悦城');await page.locator('#exploreFind').tap();await page.locator('.explore-row').first().waitFor({state:'visible',timeout:25000});await page.locator('.explore-row .explore-act').first().tap();await page.waitForTimeout(10500);
           console.log('INDOOR',await page.locator('#exploreStatus').innerText(),await page.evaluate(()=>({zoom:sdk.getZoom(),instance:!!indoorLayer,floors:document.querySelectorAll('#indoorFloors button').length})));
-          if(!await page.locator('#indoorFloors button').count()){await page.evaluate(()=>exIndoor({id:'B000A856LJ',name:'高德官方示例建筑'},[116.518542,39.924677]));await page.waitForTimeout(8000);console.log('INDOOR DOC SAMPLE',await page.locator('#exploreStatus').innerText(),await page.evaluate(()=>({instance:!!indoorLayer,floors:document.querySelectorAll('#indoorFloors button').length,building:indoorLayer?.getSelectedBuilding?.()?.name})))}
+          if(!await page.locator('#indoorFloors button').count()){await page.evaluate(()=>exIndoor({id:'B000A856LJ',name:'高德官方示例建筑'},[116.518542,39.924677]));await page.waitForTimeout(10500);console.log('INDOOR DOC SAMPLE',await page.locator('#exploreStatus').innerText(),await page.evaluate(()=>({instance:!!indoorLayer,floors:document.querySelectorAll('#indoorFloors button').length,building:indoorLayer?.getSelectedBuilding?.()?.name,plugin:!!AMap.IndoorMap,cache:!!indoorCache})))}
           const floors=page.locator('#indoorFloors button');if(await floors.count()>1){await floors.last().tap();assert(await floors.last().getAttribute('aria-pressed')==='true');console.log('FLOOR SWITCH PASS')}
           assert(await page.evaluate(()=>sdk.getZoom()>17));
           await page.locator('#exploreClose').tap();assert(await page.evaluate(()=>!indoorLayer));await page.locator('.itin-row').first().tap();await page.waitForTimeout(750);await page.locator('#placeRoute').tap();await page.locator('#routeFind').tap();await page.locator('.route-plan-card').first().waitFor({state:'visible',timeout:25000});
