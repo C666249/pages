@@ -1,5 +1,19 @@
 [
   {
+    "path": "beijing-hotels",
+    "name": "北京 · 酒店选址",
+    "category": "其他网页",
+    "entry": "beijing-hotels/",
+    "legacy": false,
+    "pages": [
+      {
+        "path": "beijing-hotels/",
+        "title": "北京 · 酒店选址",
+        "source": "beijing-hotels/index.html"
+      }
+    ]
+  },
+  {
     "path": "bie-gua-dian-hua",
     "name": "别挂电话",
     "category": "剧本工作台",

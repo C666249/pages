@@ -2,10 +2,11 @@
 
 此目录由每次 main 发布自动生成。
 
-共 24 个项目、69 个 HTML 页面（含历史版本及子页）。
+共 25 个项目、70 个 HTML 页面（含历史版本及子页）。
 
 | 项目 | 分类 | 推荐入口 | 旧地址 | 源文件 |
 |---|---|---|---|---|
+| 北京 · 酒店选址 | 其他网页 | [打开](https://c666249.github.io/pages/beijing-hotels/) | — | [源码](https://github.com/C666249/pages/tree/main/beijing-hotels) |
 | 别挂电话 | 剧本工作台 | [打开](https://c666249.github.io/pages/bie-gua-dian-hua/) | [旧链接](https://c666249.github.io/study-hub/bie-gua-dian-hua/) | [源码](https://github.com/C666249/pages/tree/main/bie-gua-dian-hua) |
 | Six 六级复盘 | 学习工具 | [打开](https://c666249.github.io/pages/cet6-review/v2.4/) | [旧链接](https://c666249.github.io/study-hub/cet6-review/v2.4/) | [源码](https://github.com/C666249/pages/tree/main/cet6-review) |
 | 诉研 · 刑事诉讼法 | 学习工具 | [打开](https://c666249.github.io/pages/criminal-procedure/) | [旧链接](https://c666249.github.io/study-hub/criminal-procedure/) | [源码](https://github.com/C666249/pages/tree/main/criminal-procedure) |
@@ -32,6 +33,9 @@
 | 再转一圈 | 剧本工作台 | [打开](https://c666249.github.io/pages/zai-zhuan-yi-quan/) | [旧链接](https://c666249.github.io/study-hub/zai-zhuan-yi-quan/) | [源码](https://github.com/C666249/pages/tree/main/zai-zhuan-yi-quan) |
 
 ## 全部子页面与历史版本
+
+### 北京 · 酒店选址
+- [北京 · 酒店选址 · beijing-hotels/](https://c666249.github.io/pages/beijing-hotels/)
 
 ### 别挂电话
 - [别挂电话 · V5 视频制作工作台 · bie-gua-dian-hua/](https://c666249.github.io/pages/bie-gua-dian-hua/) · [旧址](https://c666249.github.io/study-hub/bie-gua-dian-hua/)
