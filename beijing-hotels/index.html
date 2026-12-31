@@ -11,6 +11,14 @@
 .mapstatus{position:absolute;z-index:510;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:#fffffff0;border-radius:999px;padding:9px 14px;box-shadow:var(--shadow);font-size:13px;white-space:nowrap;color:var(--muted)}
 .mapstatus button{border:0;background:#eaf1fa;color:#285d93;border-radius:999px;padding:7px 12px;font:inherit}
 @media(max-width:720px){.pinbody.south .poi-display{transform:translateX(-14%)}.pinbody.smart .poi-display{transform:translateX(-87%)}}
+
+/* The selected item uses the geographic anchor as the common horizontal axis. */
+#amapSDK .poi-display{transition:transform 280ms cubic-bezier(.2,.8,.3,1),filter .2s}
+#amapSDK .poi-price{transition:transform 280ms cubic-bezier(.2,.8,.3,1)}
+#amapSDK .pinbody.active .poi-display{transform:translateX(-50%)}
+#amapSDK .pinbody.active .poi-price{transform:translateY(-41px)}
+@media(max-width:720px){#amapSDK .pinbody.active .poi-price{transform:translateY(-36px)}}
+@media(prefers-reduced-motion:reduce){#amapSDK .poi-display,#amapSDK .poi-price{transition:none!important}}
 </style></head><body>
 <header><div><div class="muted">住宿比较 / BEIJING</div><h1>五家酒店怎么选</h1></div><div class="date">1月7日 — 13日<br><span class="muted">2027 · 6晚 · 1间</span></div></header>
 <main class="wrap"><section class="mapbox" aria-label="可缩放北京地图"><div id="amapSDK" aria-label="高德地图自定义标记"></div><div id="mapStatus" class="mapstatus" role="status"><p>正在加载高德地图…</p><button id="retryMap" hidden>重试</button></div><div class="mapcontrols"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset" aria-label="查看全部酒店"><svg viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M3 15v6h6"/><circle cx="12" cy="12" r="3"/></svg></button></div></section>
